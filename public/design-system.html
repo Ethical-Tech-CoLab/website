@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETC Design System</title>
+<meta name="description" content="Replicate the Ethical Tech CoLab identity: live color tokens, real fonts, translucent navigation, pointer-driven 3D cards, and project footer recipes.">
+<script>
+  try {
+    var savedTheme = localStorage.getItem("etc-ds-theme");
+    if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+  } catch (error) {
+    console.warn("Design guide theme preference could not be read.", error);
+  }
+</script>
 <style>
   /* ============================================================= *
    *  ETC Design System — a living style guide, styled in the
    *  identity it documents. Tokens mirror src/app/globals.css.
-   *  Production display face is Bebas Neue, body is Space Mono;
-   *  the CSP blocks font CDNs, so this page uses a condensed
-   *  system stack for display and the platform monospace for body,
-   *  and labels the real faces wherever they matter.
+   *  Self-hosted Latin webfonts are the same faces as production.
    * ============================================================= */
 
   :root, :root[data-theme="dark"] {
+    --font-display:"Bebas Neue","Arial Narrow",sans-serif;
+    --font-body:"Space Mono",ui-monospace,"Cascadia Mono","Segoe UI Mono",Menlo,Consolas,monospace;
     color-scheme: dark;
     --background:#120c1a; --surface:#1b1226; --card:#201630;
     --secondary:#3b1878; --foreground:#f3eefb; --muted:rgba(233,228,244,0.52);
@@ -47,13 +55,16 @@
     }
   }
 
-  --font-display: "Bebas Neue","Oswald","Arial Narrow",system-ui,sans-serif;
-  --font-body: ui-monospace,"Space Mono","SF Mono",Menlo,Consolas,monospace;
+  @font-face { font-family:"Bebas Neue"; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/bebas-neue-latin-400.woff2") format("woff2"); }
+  @font-face { font-family:"Space Mono"; font-style:normal; font-weight:400; font-display:swap; src:url("fonts/space-mono-latin-400.woff2") format("woff2"); }
+  @font-face { font-family:"Space Mono"; font-style:normal; font-weight:700; font-display:swap; src:url("fonts/space-mono-latin-700.woff2") format("woff2"); }
+  @font-face { font-family:"Space Mono"; font-style:italic; font-weight:400; font-display:swap; src:url("fonts/space-mono-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family:"Space Mono"; font-style:italic; font-weight:700; font-display:swap; src:url("fonts/space-mono-latin-700-italic.woff2") format("woff2"); }
 
   * { box-sizing: border-box; }
   body {
     margin:0; background:var(--background); color:var(--foreground);
-    font-family: ui-monospace,"Space Mono","SF Mono",Menlo,Consolas,monospace;
+    font-family:var(--font-body);
     line-height:1.6; -webkit-font-smoothing:antialiased;
     transition: background-color .2s ease, color .2s ease;
   }
@@ -67,8 +78,8 @@
   ::selection { background:var(--accent); color:var(--background); }
 
   h1,h2,h3 {
-    font-family:"Bebas Neue","Oswald","Arial Narrow",system-ui,sans-serif;
-    letter-spacing:.03em; font-weight:400; margin:0; line-height:.95;
+    font-family:var(--font-display);
+    letter-spacing:.02em; font-weight:400; margin:0; line-height:.95;
     text-wrap:balance; text-transform:uppercase;
   }
   .em { color:var(--accent); }
@@ -92,6 +103,13 @@
   }
   .toggle:hover { border-color:var(--accent); }
   .toggle:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  section[id] { scroll-margin-top:7rem; }
+  .guide-nav { display:flex; gap:1rem; flex-wrap:wrap; padding:0 0 .8rem; font-size:.72rem; }
+  .guide-nav a { color:var(--muted); text-decoration:none; }
+  .guide-nav a:hover, .guide-nav a:focus-visible { color:var(--accent); }
+  .skip { position:fixed; top:.5rem; left:.5rem; z-index:70; transform:translateY(-200%); background:var(--accent); color:var(--accent-ink); padding:.5rem; }
+  .skip:focus { transform:none; }
 
   /* Hero */
   .hero { position:relative; overflow:hidden; padding:clamp(3rem,9vw,6rem) 0 clamp(2rem,5vw,3.5rem); }
@@ -136,8 +154,8 @@
   .typerow:first-child { border-top:0; }
   .typerow .label { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; }
   .typerow .label small { display:block; text-transform:none; letter-spacing:0; margin-top:.2rem; }
-  .t-hero { font-family:var(--font-display,inherit); font-size:clamp(2.5rem,7vw,4.5rem); line-height:.9; text-transform:uppercase; letter-spacing:.02em; }
-  .t-h2 { font-family:var(--font-display,inherit); font-size:clamp(1.6rem,4vw,2.4rem); text-transform:uppercase; letter-spacing:.03em; }
+  .t-hero { font-family:var(--font-display); font-size:clamp(3.25rem,11vw,9rem); line-height:.9; text-transform:uppercase; letter-spacing:-.01em; }
+  .t-h2 { font-family:var(--font-display); font-size:clamp(2rem,4.6vw,3.5rem); line-height:.98; text-transform:uppercase; letter-spacing:.02em; }
   .t-body { font-size:1rem; color:var(--foreground); max-width:60ch; }
   .t-muted { font-size:.85rem; color:var(--muted); }
 
@@ -158,9 +176,108 @@
   .btn-sweep { position:relative; overflow:hidden; display:inline-block; margin-top:.8rem; background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:.78rem; letter-spacing:.05em; border-radius:999px; padding:.5rem 1.1rem; }
   .btn-sweep::after { content:""; position:absolute; inset:0; background:linear-gradient(120deg,transparent,color-mix(in oklab,#fff 55%,transparent),transparent); transform:translateX(-120%); transition:transform .55s cubic-bezier(.16,1,.3,1); }
   .btn-sweep:hover::after { transform:translateX(120%); }
-  .glowcard::before { content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; opacity:0; transition:opacity .35s ease; background:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),color-mix(in oklab,var(--accent) 16%,transparent),transparent 60%); }
+  .glowcard::before { content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; opacity:0; transition:opacity .35s ease; background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),color-mix(in oklab,var(--accent) 14%,transparent),transparent 60%); }
   .glowcard:hover::before { opacity:1; }
   .glowcard > * { position:relative; z-index:1; }
+
+  /* Component specimens mirror the production values; controls expose states. */
+  .specimen { margin:1.5rem 0; border:1px solid var(--border); border-radius:16px; }
+  .photo-ground { position:relative; isolation:isolate; background:var(--background); }
+  .photo-ground::before {
+    content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+    background:url("backgrounds/washington-square-arch-isabella.jpg") center / cover;
+    filter:grayscale(.62) contrast(1.08); opacity:.22;
+  }
+  .photo-ground::after {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(120% 82% at 50% -8%,color-mix(in oklab,var(--glow) 26%,transparent),transparent 58%),
+      linear-gradient(180deg,color-mix(in oklab,var(--background) 40%,transparent),color-mix(in oklab,var(--background) 66%,transparent) 48%,color-mix(in oklab,var(--background) 82%,transparent));
+  }
+  [data-theme="light"] .photo-ground::before { filter:grayscale(.7) contrast(1.06); opacity:.18; }
+  .spec-glass { background:color-mix(in oklab,var(--background) 62%,transparent); backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3); }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    header.site, .spec-glass, .fxcard.glass-demo { background:var(--background); }
+  }
+  .nav-stage { height:330px; overflow:auto; }
+  .spec-header { position:sticky; top:0; z-index:2; border-bottom:1px solid var(--border); }
+  .spec-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.5rem; }
+  .spec-brand { display:flex; align-items:center; gap:.625rem; font-size:.875rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+  .spec-brand img { width:32px; height:32px; border-radius:2px; }
+  .spec-nav { display:flex; align-items:center; gap:.25rem; flex-wrap:wrap; }
+  .spec-nav button { font:inherit; font-size:.875rem; padding:.375rem .75rem; border:0; border-radius:999px; background:transparent; color:var(--muted); cursor:pointer; }
+  .spec-nav button[aria-pressed="true"], .spec-nav button:hover, .spec-nav button:focus-visible { color:var(--foreground); }
+  .spec-nav .spec-contact { background:var(--accent); color:var(--accent-ink); margin:0 0 0 .5rem; padding:.375rem 1rem; text-decoration:none; transition:transform .2s ease; }
+  .spec-contact:hover { transform:scale(1.03); }
+  .spec-menu { position:relative; }
+  .spec-menu svg { width:14px; height:14px; vertical-align:middle; transition:transform .15s ease; }
+  .spec-menu [aria-expanded="true"] svg { transform:rotate(180deg); }
+  .spec-dropdown { position:absolute; top:100%; left:0; min-width:180px; padding-top:.5rem; }
+  .spec-dropdown-inner { border:1px solid var(--border); border-radius:12px; padding:.25rem; box-shadow:0 10px 15px -3px #0003; }
+  .spec-dropdown a { display:block; font-size:.875rem; padding:.5rem .75rem; border-radius:8px; color:var(--muted); text-decoration:none; }
+  .spec-dropdown a:hover, .spec-dropdown a:focus-visible { background:var(--surface); color:var(--foreground); }
+  .spec-hero { padding:3rem 1.5rem 7rem; text-align:center; }
+  .spec-hero h3 { font-size:clamp(2rem,4.6vw,3.5rem); line-height:.98; }
+  .spec-hero p { max-width:65ch; margin:1.5rem auto; color:var(--muted); }
+  .spec-hero .selection-sample { display:inline; background:var(--accent); color:var(--background); }
+  .state-controls { display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0; }
+  .state-controls button { font:inherit; font-size:.75rem; border:1px solid var(--border); border-radius:999px; padding:.5rem .9rem; background:transparent; color:var(--foreground); cursor:pointer; }
+  .state-controls button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+  .recipe { font-size:.8rem; line-height:1.7; }
+  .recipe dt { font-weight:700; color:var(--foreground); margin-top:.8rem; }
+  .recipe dd { margin:.25rem 0 0; color:var(--muted); }
+  details { border:1px solid var(--border); border-radius:12px; padding:1rem; margin:1rem 0; font-size:.8rem; }
+  summary { cursor:pointer; color:var(--accent); }
+  pre { overflow:auto; padding:1rem; background:var(--surface); border-radius:8px; line-height:1.7; }
+  code { overflow-wrap:anywhere; }
+  .card-stage { padding:1.5rem; }
+  .cohort-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+  .tilt-scene { perspective:900px; }
+  .cohort-card { position:relative; height:100%; display:flex; flex-direction:column; padding:28px; border:1px solid var(--border); border-radius:16px; background:var(--card); transform-style:preserve-3d; transition:box-shadow .3s ease,border-color .15s ease; }
+  .cohort-card.current { border-color:color-mix(in oklab,var(--accent) 60%,transparent); }
+  .cohort-card h3 { font-size:2.25rem; line-height:1; letter-spacing:.06em; margin:1.25rem 0 .5rem; }
+  .cohort-card p, .cohort-card ul { font-size:.875rem; }
+  .cohort-card p { color:var(--muted); margin:.5rem 0; }
+  .cohort-card .tagline { color:var(--accent); font-weight:700; }
+  .cohort-card ul { padding-left:1rem; color:color-mix(in oklab,var(--foreground) 85%,transparent); }
+  .cohort-card li { margin:.5rem 0; }
+  .cohort-card li::marker { color:var(--accent); }
+  .cohort-badge { align-self:flex-end; border:1px solid var(--border); border-radius:999px; font-size:.75rem; line-height:1rem; padding:.125rem .625rem; color:var(--muted); }
+  .current .cohort-badge { background:var(--accent); color:var(--background); border-color:transparent; font-weight:700; }
+  .cohort-actions { margin-top:auto; padding-top:1.5rem; display:flex; align-items:flex-start; flex-direction:column; gap:.75rem; }
+  .cohort-actions a { display:inline-flex; border-radius:999px; padding:.5rem 1rem; font-size:.875rem; text-decoration:none; }
+  .cohort-primary { background:var(--accent); color:var(--background); font-weight:700; }
+  .cohort-primary:hover { opacity:.9; }
+  .cohort-secondary { border:1px solid var(--border); color:var(--foreground); }
+  .cohort-secondary:hover, .cohort-secondary:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .cohort-card::after { content:""; position:absolute; inset:0; z-index:5; pointer-events:none; border-radius:inherit; opacity:var(--gop,0); transition:opacity .3s ease; background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%); }
+  .cohort-card:focus-within { box-shadow:0 30px 60px -20px color-mix(in oklab,var(--glow) 45%,transparent),0 12px 24px -12px rgba(0,0,0,.5); }
+  .cohort-card:focus-within::after { opacity:1; }
+  .cohort-card:not(.current):focus-within { border-color:color-mix(in oklab,var(--foreground) 25%,transparent); }
+  @media (hover:hover) and (pointer:fine) {
+    #cardStage:not([data-preview="rest"]) .cohort-card:hover,
+    #cardStage[data-preview="hover"] .tilt-scene:first-child .cohort-card {
+      box-shadow:0 30px 60px -20px color-mix(in oklab,var(--glow) 45%,transparent),0 12px 24px -12px rgba(0,0,0,.5);
+    }
+    #cardStage:not([data-preview="rest"]) .cohort-card:not(.current):hover { border-color:color-mix(in oklab,var(--foreground) 25%,transparent); }
+  }
+  #cardStage[data-preview="hover"] .tilt-scene:first-child .cohort-card { --gx:80%; --gy:70%; --gop:1; box-shadow:0 30px 60px -20px color-mix(in oklab,var(--glow) 45%,transparent),0 12px 24px -12px rgba(0,0,0,.5); }
+  .spec-footer { border-top:1px solid var(--border); background:color-mix(in oklab,var(--surface) 40%,transparent); padding:4rem 1.5rem; }
+  .footer-grid { display:grid; gap:2.5rem; grid-template-columns:1.5fr 1fr 1fr; }
+  .footer-brand { font-size:1rem; font-weight:700; margin:0; }
+  .footer-blurb { max-width:24rem; color:var(--muted); font-size:.875rem; line-height:1.625; margin:.75rem 0; }
+  .footer-label { font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+  .footer-links { list-style:none; margin:1rem 0 0; padding:0; font-size:.875rem; }
+  .footer-links li { margin:.5rem 0; }
+  .footer-links a { text-decoration:none; color:color-mix(in oklab,var(--foreground) 90%,transparent); transition:color .15s ease; overflow-wrap:anywhere; }
+  .footer-links a:hover, .footer-links a:focus-visible { color:var(--accent); }
+  .socials { display:flex; gap:.75rem; margin-top:1.25rem; }
+  .social-link { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid var(--border); border-radius:999px; color:var(--muted); transition:color .15s ease,border-color .15s ease; }
+  .social-link svg { width:16px; height:16px; }
+  .social-link:hover, .social-link:focus-visible, #footerSpecimen[data-preview="hover"] .social-link:last-child { border-color:var(--accent); color:var(--accent); }
+  .footer-meta { display:flex; justify-content:space-between; gap:.5rem; margin-top:3rem; border-top:1px solid var(--border); padding-top:1.5rem; font-size:.75rem; color:var(--muted); }
+  .footer-legal { border-top:1px solid var(--border); margin-top:1.5rem; padding-top:1.5rem; font-size:11px; line-height:1.625; color:color-mix(in oklab,var(--muted) 80%,transparent); }
+  .footer-legal p { margin:0 0 .75rem; }
+  .source-links { font-size:.75rem; overflow-wrap:anywhere; }
 
   /* Sitemap */
   .map { border:1px solid var(--border); border-radius:16px; background:var(--card); padding:clamp(1rem,3vw,1.8rem); overflow-x:auto; }
@@ -191,17 +308,46 @@
 
   @media (prefers-reduced-motion: reduce) {
     .hero .aura { animation:none; }
-    .btn-sweep::after { transition:none; }
+    *, *::before, *::after { transition:none !important; animation:none !important; }
+    .cohort-card { transform:none !important; }
+    .spec-contact:hover { transform:none; }
+  }
+  @media (max-width:900px) {
+    .spec-bar { align-items:flex-start; flex-direction:column; }
+  }
+  @media (width < 1024px) {
+    .cohort-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (width < 768px) {
+    .footer-grid { grid-template-columns:1fr; }
+  }
+  @media (width < 640px) {
+    header.site .bar { gap:.5rem; }
+    .brand { font-size:.6rem; letter-spacing:.06em; }
+    .wrap { max-width:100%; padding:0 1rem; }
+    .typerow { grid-template-columns:1fr; }
+    .cohort-grid, .footer-grid { grid-template-columns:1fr; }
+    .card-stage { padding:1rem; }
+    .cohort-card h3 { font-size:1.875rem; }
+    .footer-meta { flex-direction:column; }
+    .spec-nav button { font-size:.75rem; padding:.375rem .5rem; }
   }
 </style>
+</head>
+<body>
+<a class="skip" href="#colors">Skip to guide</a>
 
 <header class="site">
   <div class="wrap bar">
     <span class="brand"><span class="dot"></span>Ethical Tech CoLab — Design System</span>
     <button class="toggle" id="themeBtn" type="button" aria-label="Toggle light and dark theme">Theme</button>
   </div>
+  <nav class="wrap guide-nav" aria-label="Style guide sections">
+    <a href="#colors">Colors</a><a href="#typography">Fonts</a><a href="#navigation">Menu</a><a href="#cards">3D cards</a><a href="#footer">Footer</a><a href="#handoff">Replication checklist</a>
+  </nav>
 </header>
 
+<main>
 <section class="hero">
   <span class="aura" aria-hidden="true"></span>
   <div class="wrap inner">
@@ -212,12 +358,12 @@
       <span class="chip">Next.js · Tailwind v4</span>
       <span class="chip">Bebas Neue + Space Mono</span>
       <span class="chip">Dark-first · themed</span>
-      <span class="chip">25 routes</span>
+      <span class="chip">Live interaction recipes</span>
     </div>
   </div>
 </section>
 
-<section class="block"><div class="wrap">
+<section class="block" id="colors"><div class="wrap">
   <div class="kicker"><span class="num">01</span><h2>Color</h2></div>
   <p class="lead">Defined as CSS custom properties, read through the <code>@theme</code> mapping — never as raw hex. Toggle the theme above to see every token re-resolve. The accent is the one loud element; everything else stays quiet.</p>
 
@@ -231,19 +377,19 @@
   <div class="swatches" id="posterSwatches"></div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block" id="typography"><div class="wrap">
   <div class="kicker"><span class="num">02</span><h2>Typography</h2></div>
   <p class="lead">Two faces. A condensed display face for every heading, and — unusually — a <em>monospace</em> as the body and UI font. That mono body is a deliberate editorial signature, not a fallback.</p>
   <div class="facegrid">
     <div class="face">
       <div class="role">Display · headings</div>
       <div class="big">Bebas Neue</div>
-      <div class="desc">Weight 400, <code>letter-spacing .02em</code>, uppercase. Used on h1–h3 and the fluid display classes. <em>(This page renders a condensed system stack; production loads the real Bebas Neue.)</em></div>
+      <div class="desc">Weight 400, <code>letter-spacing .02em</code>, uppercase. Used on h1–h3 and the fluid display classes. This specimen loads the real Bebas Neue from a same-origin webfont.</div>
     </div>
     <div class="face">
       <div class="role">Body · UI · data</div>
       <div class="big mono">Space Mono</div>
-      <div class="desc">400 / 700, normal + italic. It <b>is</b> <code>--font-sans</code> — there’s no separate sans face. Everything you’re reading is set in it.</div>
+      <div class="desc">400 / <b>700</b>, normal + <em>italic</em> + <b><em>bold italic</em></b>. It <b>is</b> <code>--font-sans</code> — there’s no separate sans face. The real font is self-hosted here, with monospace fallbacks for symbols.</div>
     </div>
   </div>
   <div class="typerow"><div class="label">.fluid-hero<small>clamp(3.25rem,11vw,9rem) · lh .9</small></div><div class="t-hero">Human condition</div></div>
@@ -252,19 +398,130 @@
   <div class="typerow"><div class="label">Muted<small>.85rem · --muted</small></div><div class="t-muted">NYU SPS · CGA · Microsoft · New York — four cohorts, est. 2024–2026.</div></div>
 </div></section>
 
+<section class="block" id="navigation"><div class="wrap">
+  <div class="kicker"><span class="num">03</span><h2>Translucent menu &amp; selection</h2></div>
+  <p class="lead">Reference 1: purple photographic ground visible through a sticky glass bar, quiet monospace navigation, condensed headings, and one lime Contact pill. Scroll inside the specimen, hover Portfolio or open it with Enter, and select Home or Team. Drag across the copy to inspect real text selection.</p>
+  <div class="specimen photo-ground nav-stage" id="navStage" tabindex="0" role="region" aria-label="Scrollable navigation specimen">
+    <header class="spec-header spec-glass">
+      <div class="spec-bar">
+        <span class="spec-brand"><img src="etc-logo.png" alt="">Ethical Tech CoLab</span>
+        <nav class="spec-nav" aria-label="Navigation specimen">
+          <button type="button" data-nav-choice aria-pressed="true">Home</button>
+          <div class="spec-menu" id="portfolioMenu">
+            <button type="button" id="portfolioButton" data-nav-choice aria-pressed="false" aria-expanded="false" aria-controls="portfolioDropdown">Portfolio <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.75 6 8.25l3.5-3.5"/></svg></button>
+            <div class="spec-dropdown" id="portfolioDropdown" hidden>
+              <div class="spec-dropdown-inner spec-glass"><a href="demos">Live Demos</a><a href="publications">Publications</a><a href="media">Media</a></div>
+            </div>
+          </div>
+          <button type="button" data-nav-choice aria-pressed="false">Team</button>
+          <button type="button" data-nav-choice aria-pressed="false">Newsletter</button>
+          <a class="btn-sweep spec-contact" href="contact">Contact <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </header>
+    <div class="spec-hero">
+      <h3>Technology — changing how people are<br>informed, and how tech is used <span class="em">for good.</span></h3>
+      <p>What are the circumstances of the human being, and how can technology improve them? We see technology as a tool — part of the solution.</p>
+      <p><span class="selection-sample">Selection preview</span> · Active navigation: <strong id="navState" aria-live="polite">Home</strong></p>
+    </div>
+  </div>
+  <dl class="recipe">
+    <dt>Rest / scroll</dt><dd>The header stays sticky; it does not turn opaque on scroll. <code>--background 62%</code> mixed with transparent, blur <code>14px</code>, saturation <code>1.3</code>, and a <code>1px --border</code> rule. Unsupported blur falls back to solid <code>--background</code>.</dd>
+    <dt>Navigation states</dt><dd>Space Mono <code>14px</code>; inactive <code>--muted</code>, active and hover <code>--foreground</code>. Portfolio rotates its SVG chevron and reveals a glass dropdown; items gain <code>--surface</code> fill on hover. Escape, outside click, and leaving close it. Keyboard disclosure and visible focus are included here as reusable accessibility requirements.</dd>
+    <dt>CTA / type / selection</dt><dd>Contact uses <code>--accent</code> + <code>--accent-ink</code>, a pill radius, <code>scale(1.03)</code> on hover and a <code>550ms</code> sweep. Brand: Space Mono bold, <code>.18em</code> tracking. Headings: Bebas Neue 400. Native <code>::selection</code>: accent background with background-color ink. Selection is not the active-nav treatment.</dd>
+  </dl>
+  <p class="source-links">Source: <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/components/SiteHeader.tsx">SiteHeader</a> · <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/app/globals.css">glass, typography, selection &amp; sweep CSS</a></p>
+</div></section>
+
+<section class="block" id="cards"><div class="wrap">
+  <div class="kicker"><span class="num">04</span><h2>Cohort cards: shading &amp; 3D</h2></div>
+  <p class="lead">References 2–3: these are not flat hover cards. Rotation follows pointer position while a white specular sheen and violet lift shadow change the shading. The lime Current border persists; Past cards remain quiet. Move across any card, or pin the first card’s states below.</p>
+  <div class="state-controls" role="group" aria-label="Card preview state">
+    <button type="button" data-card-preview="live" aria-pressed="true">Live pointer</button>
+    <button type="button" data-card-preview="rest" aria-pressed="false">Rest</button>
+    <button type="button" data-card-preview="hover" aria-pressed="false">Tilt + sheen</button>
+  </div>
+  <p class="t-muted" id="motionStatus" role="status">Fine pointer: move to tilt. Tab to a card link for a static focus highlight.</p>
+  <div class="specimen photo-ground card-stage" id="cardStage" data-preview="live">
+    <div class="cohort-grid">
+      <div class="tilt-scene"><article class="cohort-card current">
+        <span class="cohort-badge">Current</span><h3>Summer 2026</h3><p class="tagline">Four projects, one frontier.</p>
+        <p>The current cohort takes four research projects from question to fielded prototype.</p>
+        <ul><li>7 researchers</li><li>Evacuation Inform Index</li><li>Digital Art Passport</li><li>Ethical Supply Chain &amp; Traceability</li><li>Diplomatic Simulator</li></ul>
+        <div class="cohort-actions"><a class="cohort-primary" href="portfolio">Portfolio →</a><a class="cohort-secondary" href="team#researchers">Meet the cohort →</a></div>
+      </article></div>
+      <div class="tilt-scene"><article class="cohort-card">
+        <span class="cohort-badge">Past</span><h3>Fall 2025</h3><p class="tagline">Prototyping and partner pilots.</p>
+        <p>Technical spikes tested against real partner needs.</p>
+        <ul><li>8 researchers</li><li>Forced Labor Structural Risk Index</li><li>AI Research Question Assistant</li></ul>
+        <div class="cohort-actions"><span class="footer-label">Full archive coming soon</span><a class="cohort-primary" href="portfolio">Portfolio →</a><a class="cohort-secondary" href="team#alumni-fall-2025">Meet the cohort →</a></div>
+      </article></div>
+      <div class="tilt-scene"><article class="cohort-card">
+        <span class="cohort-badge">Past</span><h3>Spring 2025</h3><p class="tagline">First applied research projects.</p>
+        <p>The lab’s first applied research projects, spanning online safety, sustainability, AI’s footprints, and generative storytelling.</p>
+        <ul><li>8 researchers</li><li>Online Grooming Prevention</li><li>ESG Labels &amp; Certificates Transparency</li><li>AI’s Carbon Footprint</li><li>Generative AI for Good — Avatar Storytelling</li></ul>
+        <div class="cohort-actions"><a class="cohort-primary" href="portfolio">Portfolio →</a><a class="cohort-secondary" href="team#alumni-spring-2025">Meet the cohort →</a></div>
+      </article></div>
+    </div>
+  </div>
+  <dl class="recipe">
+    <dt>Surface &amp; hierarchy</dt><dd><code>--card</code> fill, <code>16px</code> radius, <code>28px</code> padding, <code>24px</code> grid gap. Current border: accent at <code>60%</code>; Past: <code>--border</code>, foreground at <code>25%</code> on hover. Term title: Bebas Neue <code>30px / 36px</code> at the small breakpoint, <code>.06em</code> tracking; body and links: Space Mono <code>14px</code>. Actions sit at the bottom via <code>margin-top:auto</code>.</dd>
+    <dt>Pointer tilt</dt><dd>Untransformed outer scene: <code>perspective:900px</code>. Inner card: <code>preserve-3d</code>. Normalize pointer coordinates to <code>px, py ∈ [0,1]</code>; <code>rotateX=(.5-py)*14°</code>, <code>rotateY=(px-.5)*14°</code>. Cohorts use <code>max=7°</code> (generic Tilt3D default: <code>9°</code>). Spring: stiffness <code>170</code>, damping <code>16</code>, mass <code>.5</code>. Leave resets both angles to zero.</dd>
+    <dt>Shading is a separate layer</dt><dd>Pointer coordinates also drive <code>--gx/--gy</code>. White <code>rgba(255,255,255,.18)</code> radial sheen fades to transparent at <code>45%</code>; <code>--gop</code> goes from 0 to 1. Shadow: <code>0 30px 60px -20px</code> with glow at <code>45%</code>, plus <code>0 12px 24px -12px rgba(0,0,0,.5)</code>; fade <code>300ms ease</code>. The sheen ignores pointer events so it never blocks links.</dd>
+    <dt>Touch / keyboard / reduced motion</dt><dd>No pointer tilt on touch or with reduced motion. Links remain usable; focus has an accent outline and static shading, never forced rotation. The pinned state exposes shading without requiring hover. Optional <code>.depth</code> (<code>38px</code>) and <code>.depth-sm</code> (<code>20px</code>) are opt-in, not used on these cohort cards.</dd>
+  </dl>
+  <details><summary>Do not confuse sheen with cursor glow</summary><p>The cohort example uses the white specular <code>.tilt-glare</code> layer. The separate <code>.card-glow</code> utility uses an accent radial of <code>220px</code>, accent at <code>14%</code>, transparent at <code>60%</code>, with a <code>350ms</code> opacity fade. Do not substitute a generic lime hover fill for the reference card’s directional sheen and 3D transform.</p></details>
+  <p class="source-links">Source: <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/components/CohortsShowcase.tsx">CohortsShowcase</a> · <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/components/motion/Tilt3D.tsx">Tilt3D</a> · <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/app/globals.css">tilt CSS</a>. Copy is illustrative; use the content model for current cohort data.</p>
+</div></section>
+
+<section class="block" id="footer"><div class="wrap">
+  <div class="kicker"><span class="num">05</span><h2>Lab &amp; project footers</h2></div>
+  <p class="lead">References 4–5: the photo remains visible beneath a 40% surface wash. Three quiet columns lead into two hairline-separated bands: copyright and establishment, then research disclaimers. Hover or focus the calendar icon to see the lime outline and icon treatment.</p>
+  <div class="state-controls" role="group" aria-label="Footer preview state"><button type="button" data-footer-preview="rest" aria-pressed="true">Rest</button><button type="button" data-footer-preview="hover" aria-pressed="false">Calendar highlight</button></div>
+  <div class="specimen photo-ground" id="footerSpecimen" data-preview="rest">
+    <footer class="spec-footer" aria-label="Lab footer specimen">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Ethical Tech CoLab</p>
+          <p class="footer-blurb">Exploring intervention opportunities at the intersection of emerging technologies and the human condition.</p>
+          <p class="footer-label">NYU SPS · CGA · Microsoft · New York</p>
+          <div class="socials">
+            <a class="social-link" href="https://www.linkedin.com/company/ethical-tech-lab/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg></a>
+            <a class="social-link" href="https://github.com/Ethical-Tech-CoLab" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.67 5.57.67 11.85c0 5.02 3.26 9.28 7.78 10.79.57.1.78-.25.78-.55v-1.94c-3.16.69-3.83-1.53-3.83-1.53-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.72-1.54-2.52-.29-5.17-1.26-5.17-5.61 0-1.24.44-2.25 1.17-3.05-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.48 3.15-1.17 3.15-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.05 0 4.36-2.66 5.31-5.19 5.6.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55a11.36 11.36 0 0 0 7.77-10.79C23.33 5.57 18.27.5 12 .5Z"/></svg></a>
+            <a class="social-link" href="https://luma.com/ethical-tech-colab" target="_blank" rel="noopener noreferrer" aria-label="Events calendar (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></a>
+          </div>
+        </div>
+        <div><p class="footer-label">Navigate</p><ul class="footer-links"><li><a href="portfolio">Portfolio</a></li><li><a href="team">Team</a></li><li><a href="newsletter">Newsletter</a></li><li><a href="contact">Contact</a></li></ul></div>
+        <div><p class="footer-label">Connect</p><ul class="footer-links"><li><a href="mailto:ethical-tech-colab@nyu.edu">ethical-tech-colab@nyu.edu</a></li><li><a href="./#newsletter">Join the newsletter ↗</a></li><li><a href="https://www.sps.nyu.edu" target="_blank" rel="noopener noreferrer">NYU SPS ↗</a></li><li><a href="https://www.sps.nyu.edu/about/academic-divisions-and-departments/center-for-global-affairs.html" target="_blank" rel="noopener noreferrer">NYU CGA ↗</a></li></ul></div>
+      </div>
+      <div class="footer-meta"><span>© <span id="footerYear">2026</span> NYU Ethical Tech CoLab</span><span>est. 2024</span></div>
+      <div class="footer-legal">
+        <p>The Ethical Tech CoLab is a research initiative of the NYU School of Professional Studies Center for Global Affairs, conducted in collaboration with Microsoft. Views and findings expressed on this site are those of the researchers and do not represent the official positions of New York University, Microsoft, or any partner institution.</p>
+        <p>Projects and prototypes are experimental applied research, provided “as is” without warranty of any kind. Nothing on this site constitutes legal, financial, or professional advice. Third-party names, logos, and trademarks are the property of their respective owners.</p>
+      </div>
+    </footer>
+  </div>
+  <dl class="recipe">
+    <dt>Layout</dt><dd><code>max-width:72rem</code>, horizontal padding <code>24px</code>, vertical padding <code>64px</code>. Columns <code>1.5fr 1fr 1fr</code> at <code>768px</code>; stacked below that, gap <code>40px</code>. Metadata rule after <code>48px</code>, then <code>24px</code> padding. Legal rule after another <code>24px</code>, then <code>24px</code> padding.</dd>
+    <dt>Type &amp; interactions</dt><dd>All footer copy uses Space Mono, not display headings: brand <code>16px bold</code>, links/body <code>14px</code>, labels/meta <code>12px</code>, legal <code>11px</code>. Social circles <code>36px</code>, icons <code>16px</code>, gap <code>12px</code>. Rest: muted ink + border; hover/focus: accent ink + accent border. Text links move from foreground at <code>90%</code> to accent. External links open safely in a new tab.</dd>
+    <dt>Projects built in / informed by the lab</dt><dd>Reuse the visual structure, not an unsupported affiliation claim. Replace the brand, blurb, project navigation, contact, owner/year, and actual social links. State “Built in the Ethical Tech CoLab” only for lab work; otherwise describe the accurate relationship, e.g. “Design informed by the Ethical Tech CoLab.” Do not copy NYU/Microsoft partnership language or the lab’s legal statement into an independent project as if it applied. Keep appropriate experimental-research, non-endorsement, warranty/advice, and trademark notices reviewed for that project.</dd>
+  </dl>
+  <p class="source-links">Source: <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/components/SiteFooter.tsx">SiteFooter</a> · <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/src/content/site.ts">site.footerBlurb, socials &amp; legal</a></p>
+</div></section>
+
 <section class="block"><div class="wrap">
-  <div class="kicker"><span class="num">03</span><h2>Atmosphere</h2></div>
+  <div class="kicker"><span class="num">06</span><h2>Atmosphere</h2></div>
   <p class="lead">The layer that kills the flat, templated look. Film grain over everything, one drifting aura per hero, frosted glass on the nav, a lime cursor-glow on cards. Easing signature: <code>cubic-bezier(.16,1,.3,1)</code>. Hover the cards.</p>
   <div class="fx">
     <div class="fxcard glowcard" id="glowDemo"><h3>Card glow</h3><p>Lime radial follows the cursor via <code>--mx/--my</code>, no re-render. Move your pointer across this card.</p></div>
     <div class="fxcard glass-demo"><h3>Frosted glass</h3><p><code>backdrop-filter: blur(14px) saturate(1.3)</code> — the sticky nav and floating cards. Solid fallback where unsupported.</p></div>
     <div class="fxcard"><h3>Film grain</h3><p>A tiled SVG turbulence texture at opacity <code>0.04</code>, <code>mix-blend: overlay</code> — it’s on this whole page.</p></div>
-    <div class="fxcard"><h3>CTA sweep</h3><p>A light layer wipes across on hover.<br><span class="btn-sweep">Contact →</span></p></div>
+    <div class="fxcard"><h3>CTA sweep</h3><p>A light layer wipes across on hover.<br><a class="btn-sweep" href="contact">Contact →</a></p></div>
   </div>
 </div></section>
 
 <section class="block"><div class="wrap">
-  <div class="kicker"><span class="num">04</span><h2>Layout</h2></div>
+  <div class="kicker"><span class="num">07</span><h2>Layout</h2></div>
   <p class="lead">A tight container ladder. Reading copy sits at <code>max-w-2xl</code> to hold ~65 characters; chrome and galleries widen to <code>max-w-6xl</code>. Padding is a steady <code>px-6</code>.</p>
   <div class="bars">
     <div class="barrow"><span class="k">max-w-2xl</span><div class="track"><div class="fill" style="width:42%"></div></div></div>
@@ -275,8 +532,8 @@
 </div></section>
 
 <section class="block"><div class="wrap">
-  <div class="kicker"><span class="num">05</span><h2>Site map</h2></div>
-  <p class="lead">Content-driven from <code>src/content/site.ts</code>. Top nav is Home · Portfolio · Team plus a Contact pill; Portfolio is the parent for Live Demos, Publications, and Media — shown both as a header dropdown and a section-tabs bar on the pages.</p>
+  <div class="kicker"><span class="num">08</span><h2>Site map</h2></div>
+  <p class="lead">Content-driven from <code>src/content/site.ts</code>. Top nav is Home · Portfolio · Team · Newsletter plus a Contact pill; Portfolio is the parent for Live Demos, Publications, and Media — shown both as a header dropdown and a section-tabs bar on the pages.</p>
   <div class="map">
     <ul class="tree">
       <li>
@@ -317,6 +574,7 @@
             <ul><li><span class="node">/team/[slug]</span><span class="hint">individual member · dynamic route</span></li></ul>
           </li>
           <li><span class="node">/contact</span><span class="hint">header CTA button</span></li>
+          <li><span class="node">/newsletter</span><span class="hint">newsletter archive</span></li>
           <li><span class="node">/about</span><span class="hint">preserved but hidden from nav</span></li>
         </ul>
       </li>
@@ -324,8 +582,35 @@
   </div>
 </div></section>
 
+<section class="block" id="handoff"><div class="wrap">
+  <div class="kicker"><span class="num">09</span><h2>Repeatable handoff</h2></div>
+  <p class="lead">Point a designer or implementation agent at this guide, not only a screenshot. Screenshots communicate the look; the live states and numeric recipes communicate the behavior.</p>
+  <ol class="recipe">
+    <li>Use the dark and light token blocks; preserve the lime/olive accent and ink pair. Never replace Space Mono with a proportional body font.</li>
+    <li>Review <a href="#navigation">menu + selection</a>, <a href="#cards">card rest/tilt + sheen</a>, and <a href="#footer">footer rest/calendar highlight</a> before implementation.</li>
+    <li>Copy the values and source hooks from each recipe. Verify blur over an actual background and 3D tilt at the pointer corners, not just a static shadow.</li>
+    <li>Check desktop and narrow mobile in both themes, Tab/Enter/Escape, touch without hover, reduced motion, and the no-blur fallback. Every action must remain reachable without animation.</li>
+    <li>Adapt project attribution and legal copy honestly. Keep a visible design-guide link so future implementations can discover the system again.</li>
+  </ol>
+  <details><summary>Implementation brief to reuse</summary><pre>Use the Ethical Tech CoLab design system:
+https://ethical-tech-colab.github.io/website/design-system.html
+
+Required references:
+#colors + #typography: both themes, real Bebas Neue + Space Mono.
+#navigation: 62% glass, sticky bar, active/hover/dropdown, CTA, selection.
+#cards: rest/current/past, 900px perspective, ±7° pointer tilt,
+white directional sheen, violet shadow, spring reset.
+#footer: translucent three-column shell, social/link hover + focus,
+metadata and legal bands, accurate project-specific attribution.
+
+Acceptance: both themes; mobile + desktop; usable keyboard/touch;
+no tilt under reduced motion; solid fallback without backdrop blur.
+Do not flatten the cards or substitute fonts, colors, or affiliations.</pre></details>
+</div></section>
+</main>
+
 <footer class="site"><div class="wrap">
-  Generated from <code>src/app/globals.css</code>, <code>layout.tsx</code>, and <code>content/site.ts</code>. Full written spec: <code>docs/DESIGN-SYSTEM.md</code>. · Ethical Tech CoLab — NYU SPS · CGA × Microsoft.
+  Maintained alongside the production source; specimens are documented examples, not generated components. <a href="https://github.com/Ethical-Tech-CoLab/website/blob/main/docs/DESIGN-SYSTEM.md">Full written specification</a> · <a href="fonts/bebas-neue-OFL.txt">Bebas Neue license</a> · <a href="fonts/space-mono-OFL.txt">Space Mono license</a> · <a href="./">Return to the website</a>.
 </div></footer>
 
 <script>
@@ -333,17 +618,138 @@
   (function () {
     var root = document.documentElement;
     var btn = document.getElementById("themeBtn");
-    try {
-      var saved = localStorage.getItem("etc-ds-theme");
-      if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
-    } catch (e) {}
+    function updateThemeLabel() {
+      btn.textContent = root.dataset.theme === "dark" ? "Light theme" : "Dark theme";
+    }
+    updateThemeLabel();
     btn.addEventListener("click", function () {
       var cur = root.getAttribute("data-theme");
-      if (!cur) cur = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       var next = cur === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("etc-ds-theme", next); } catch (e) {}
+      updateThemeLabel();
+      try { localStorage.setItem("etc-ds-theme", next); } catch (error) {
+        console.warn("Design guide theme preference could not be saved.", error);
+      }
     });
+
+    var menu = document.getElementById("portfolioMenu");
+    var menuButton = document.getElementById("portfolioButton");
+    var dropdown = document.getElementById("portfolioDropdown");
+    function setMenu(open) {
+      menuButton.setAttribute("aria-expanded", String(open));
+      dropdown.hidden = !open;
+    }
+    menu.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "touch") setMenu(true);
+    });
+    menu.addEventListener("pointerleave", function () {
+      if (!menu.contains(document.activeElement)) setMenu(false);
+    });
+    menuButton.addEventListener("click", function (e) { setMenu(e.detail === 0 ? dropdown.hidden : true); });
+    menu.addEventListener("focusout", function (e) {
+      if (!menu.contains(e.relatedTarget)) setMenu(false);
+    });
+    document.addEventListener("pointerdown", function (e) {
+      if (!menu.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !dropdown.hidden) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    document.querySelectorAll("[data-nav-choice]").forEach(function (choice) {
+      choice.addEventListener("click", function () {
+        document.querySelectorAll("[data-nav-choice]").forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other === choice));
+        });
+        document.getElementById("navState").textContent = choice.textContent.trim();
+        if (choice !== menuButton) setMenu(false);
+      });
+    });
+
+    var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    var fine = matchMedia("(hover: hover) and (pointer: fine)");
+    var stage = document.getElementById("cardStage");
+    var tilts = Array.from(stage.querySelectorAll(".cohort-card")).map(function (card) {
+      var x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, frame = 0, last = 0;
+      function animate(time) {
+        var dt = Math.min((time - last) / 1000 || 1 / 60, .032) / 4;
+        last = time;
+        for (var i = 0; i < 4; i++) {
+          vx += ((tx - x) * 170 - vx * 16) / .5 * dt;
+          vy += ((ty - y) * 170 - vy * 16) / .5 * dt;
+          x += vx * dt;
+          y += vy * dt;
+        }
+        var settled = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) < .01;
+        if (settled) { x = tx; y = ty; vx = vy = 0; }
+        card.style.transform = "rotateX(" + x + "deg) rotateY(" + y + "deg)";
+        frame = settled ? 0 : requestAnimationFrame(animate);
+      }
+      function target(nx, ny) {
+        tx = nx; ty = ny;
+        if (!frame) { last = performance.now(); frame = requestAnimationFrame(animate); }
+      }
+      function reset(immediate) {
+        card.style.setProperty("--gop", "0");
+        if (immediate) {
+          cancelAnimationFrame(frame); frame = 0;
+          x = y = vx = vy = tx = ty = 0;
+          card.style.transform = "none";
+        } else target(0, 0);
+      }
+      card.parentElement.addEventListener("pointermove", function (e) {
+        if (reduce.matches || !fine.matches || e.pointerType === "touch" || stage.dataset.preview !== "live") return;
+        var bounds = card.parentElement.getBoundingClientRect();
+        var px = Math.max(0, Math.min(1, (e.clientX - bounds.left) / bounds.width));
+        var py = Math.max(0, Math.min(1, (e.clientY - bounds.top) / bounds.height));
+        card.style.setProperty("--gx", px * 100 + "%");
+        card.style.setProperty("--gy", py * 100 + "%");
+        card.style.setProperty("--gop", "1");
+        target((.5 - py) * 14, (px - .5) * 14);
+      });
+      card.parentElement.addEventListener("pointerleave", function () {
+        if (stage.dataset.preview === "live") reset(false);
+      });
+      card.parentElement.addEventListener("pointercancel", function () { reset(true); });
+      return { reset:reset, target:target };
+    });
+    function applyPreview() {
+      tilts.forEach(function (tilt) { tilt.reset(true); });
+      if (stage.dataset.preview === "hover") {
+        var firstCard = stage.querySelector(".cohort-card");
+        firstCard.style.setProperty("--gx", "80%");
+        firstCard.style.setProperty("--gy", "70%");
+        firstCard.style.setProperty("--gop", "1");
+        if (!reduce.matches) tilts[0].target(-2.8, 4.2);
+      }
+      document.getElementById("motionStatus").textContent = reduce.matches
+        ? "Reduced motion: rotation and animation are disabled; static shading and links remain available."
+        : fine.matches ? "Fine pointer: move to tilt. Tab to a card link for a static focus highlight."
+        : "Touch / coarse pointer: no live tilt. Use the preview controls to inspect states; links remain available.";
+    }
+    document.querySelectorAll("[data-card-preview]").forEach(function (control) {
+      control.addEventListener("click", function () {
+        stage.dataset.preview = control.dataset.cardPreview;
+        document.querySelectorAll("[data-card-preview]").forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other === control));
+        });
+        applyPreview();
+      });
+    });
+    reduce.addEventListener("change", applyPreview);
+    fine.addEventListener("change", applyPreview);
+    applyPreview();
+    document.querySelectorAll("[data-footer-preview]").forEach(function (control) {
+      control.addEventListener("click", function () {
+        document.getElementById("footerSpecimen").dataset.preview = control.dataset.footerPreview;
+        document.querySelectorAll("[data-footer-preview]").forEach(function (other) {
+          other.setAttribute("aria-pressed", String(other === control));
+        });
+      });
+    });
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
 
     // Cursor glow demo
     var g = document.getElementById("glowDemo");
@@ -406,7 +812,5 @@
   })();
 </script>
 
-</head>
-<body>
 </body>
 </html>

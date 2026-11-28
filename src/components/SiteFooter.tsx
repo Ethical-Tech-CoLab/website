@@ -1,5 +1,6 @@
 import { Link } from "next-view-transitions";
 import { nav, site } from "@/content/site";
+import { asset } from "@/lib/asset";
 
 type IconProps = { className?: string };
 
@@ -107,6 +108,14 @@ export function SiteFooter() {
                   </li>
                 )
               )}
+              <li>
+                <a
+                  href={asset("/design-system.html")}
+                  className="text-foreground/90 transition-colors hover:text-accent"
+                >
+                  Design system
+                </a>
+              </li>
             </ul>
           </div>
 
