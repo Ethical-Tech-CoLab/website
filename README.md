@@ -9,16 +9,22 @@ Public website for the **NYU Center for Global Affairs × Microsoft Research Eth
 
 ## Design system
 
-The full visual identity — color tokens (dark + light), typography, atmosphere
-effects, layout tokens, and the site map — is documented so it can be replicated
-in other codebases:
+The full visual identity — color tokens (dark + light), real typography,
+translucent menu states, pointer-driven 3D card shading, footer interactions,
+layout tokens, and the site map — is documented so it can be replicated in other
+codebases:
 
-- **Visual style guide** (theme-aware, live swatches, site-map diagram):
+- **Visual style guide** (theme-aware, live swatches, interactive specimens,
+  pinned rest/hover states, and a reusable implementation brief):
   <https://ethical-tech-colab.github.io/website/design-system.html>
 - **Written spec:** [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)
 
-The guide is a standalone static page (`public/design-system.html`); it is
-published alongside the site but is not part of the site's navigation.
+The guide is a standalone static page (`public/design-system.html`), discoverable
+from the site's **Design system** footer link. Its section links go directly to
+colors, fonts, menu, cards, footer, and the replication checklist. Same-origin
+webfonts in `public/fonts/` let the specimens render Bebas Neue and Space Mono
+without a font CDN. Edit the public guide first; `docs/design-system.html` is a
+repository preview mirror with its asset base pointing at `public/`.
 
 ## About the CoLab
 
