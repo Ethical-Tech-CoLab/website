@@ -33,6 +33,7 @@ import { asset } from "@/lib/asset";
 /** Ground gradient per topic. The lime accent is constant across the site, so
  *  the ground is what distinguishes one topic's shelf from another's. */
 const TOPIC_GROUND: Record<string, [string, string]> = {
+  "Year in review": ["#33204f", "#120c1a"],
   "Artificial Intelligence": ["#0f3b57", "#08131f"],
   Guidelines: ["#1d2440", "#0d1020"],
   Evacuation: ["#3b1878", "#160d1c"],
@@ -405,6 +406,45 @@ function CoverMotif({ topic, seed }: { topic: string; seed: number }) {
             <rect x={150} y={240} width={20} height={16} fill="none" stroke={ghost} strokeWidth={1.2} />
           </>
         );
+
+      // Twelve months on one rule, the months that shipped lit: a year read
+      // as a timeline, from the June the organisation opened. The last tick
+      // is hollow, the year not yet closed.
+      case "Year in review": {
+        const lit = [5, 6, 7, 8, 9, 10];
+        return (
+          <>
+            <line x1={26} y1={170} x2={174} y2={170} stroke={faint} strokeWidth={1.2} />
+            {Array.from({ length: 12 }).map((_, m) => {
+              const x = 26 + m * (148 / 11);
+              const on = lit.includes(m);
+              const h = on ? 34 + ((m * 7 + seed) % 5) * 6 : 10;
+              return (
+                <g key={m}>
+                  <line
+                    x1={x}
+                    y1={170}
+                    x2={x}
+                    y2={170 - h}
+                    stroke={on ? line : faint}
+                    strokeWidth={on ? 1.6 : 1}
+                  />
+                  <circle
+                    cx={x}
+                    cy={170 - h}
+                    r={on ? 4 : 2}
+                    fill={m === 11 ? "none" : on ? line : faint}
+                    stroke={m === 11 ? line : "none"}
+                    strokeWidth={1.2}
+                  />
+                </g>
+              );
+            })}
+            <circle cx={100} cy={232} r={26} fill="none" stroke={ghost} strokeWidth={1.2} />
+            <circle cx={100} cy={232} r={14} fill="none" stroke={faint} strokeWidth={1.2} />
+          </>
+        );
+      }
 
       default:
         return null;

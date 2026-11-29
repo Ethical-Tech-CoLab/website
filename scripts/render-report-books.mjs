@@ -254,7 +254,9 @@ async function writeBooksRegistry() {
     .map((f) => f.replace(/-book\.ts$/, ""))
     .sort();
 
-  const camel = (slug) => slug.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  // Digits after a dash join too ("year-in-review-2026" -> yearInReview2026),
+  // or the import is not a valid identifier. Must match render-report-pages.
+  const camel = (slug) => slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
   const imports = manifests
     .map((s) => `import { ${camel(s)}Book } from "./${s}-book";`)
     .join("\n");

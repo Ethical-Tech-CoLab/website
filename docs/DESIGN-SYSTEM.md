@@ -327,7 +327,8 @@ notices for the actual project and its owner.
 │     │     ├── /publications/mariupol-severity-model
 │     │     ├── /publications/provenance-search
 │     │     ├── /publications/vango
-│     │     └── /publications/what-is-ethical-ai
+│     │     ├── /publications/what-is-ethical-ai
+│     │     └── /publications/year-in-review-2026   (paper sheet: copy for email, PDF, LinkedIn share kit)
 │     └── /media          Media & moments, past events
 │
 ├── /team                 Team grid + alumni

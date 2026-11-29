@@ -30,6 +30,7 @@ import { silencingTheSpanBook } from "./silencing-the-span-book";
 import { vangoBook } from "./vango-book";
 import { warGamesBook } from "./war-games-book";
 import { whatIsEthicalAiBook } from "./what-is-ethical-ai-book";
+import { yearInReview2026Book } from "./year-in-review-2026-book";
 
 export type BookView = {
   pages: string[];
@@ -148,6 +149,11 @@ export const bookViews: Record<string, BookView> = {
     pages: [...whatIsEthicalAiBook.pages],
     aspect: whatIsEthicalAiBook.aspect,
     pdf: "/publications/what-is-ethical-ai/report.pdf",
+  },
+  "year-in-review-2026": {
+    pages: [...yearInReview2026Book.pages],
+    aspect: yearInReview2026Book.aspect,
+    pdf: "/publications/year-in-review-2026/report.pdf",
   },
 };
 
