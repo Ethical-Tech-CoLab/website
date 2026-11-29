@@ -118,7 +118,7 @@ export const yearInReview2026 = {
     "Prepared by the Ethical Tech CoLab. Lab Director: Prof. Yorke E. Rhodes III.",
 
   abstract:
-    "This review records the research, prototypes, publications, and partnerships of the NYU Ethical Tech CoLab in 2026, the year the lab opened its GitHub organisation and launched its first website. Since June the lab has opened 55 public repositories, published 48 live project sites from them, added 20 reports to its publications catalogue, and placed 21 live demonstrations from its Summer 2026 cohort before the public. We organise the account around four third-party collaborations: civilian evacuation under international humanitarian law with Teresa Cantero of Universidad Carlos III de Madrid, whose evaluation framework now drives a 3D agentic evacuation simulation of four cities; digital provenance for cultural objects with the Art & Antiquities Blockchain Consortium and SDA Bocconi; femicide and gender-based violence with the Coalition Against Trafficking in Women; and the opening of work with Genocide Watch. We then describe the method the lab uses to bring graduate students onto new tools and concepts every month, survey the agent, supply-chain, and infrastructure research around the partnerships, and list the data partners the lab now relies on. As in every CoLab report, we state what has been validated and what has not.",
+    "This review records the research, prototypes, publications, and partnerships of the NYU Ethical Tech CoLab in 2026, the year the lab opened its GitHub organisation and launched its first website. Since June the lab has opened 55 public repositories, published 48 live project sites from them, added 20 reports to its publications catalogue, and placed 21 live demonstrations from its Summer 2026 cohort before the public. We organise the account around four third-party collaborations: civilian evacuation under international humanitarian law with Teresa Cantero of Universidad Carlos III de Madrid, whose evaluation framework now drives a 3D agentic evacuation simulation of four cities; digital provenance for cultural objects with the Art & Antiquities Blockchain Consortium and SDA Bocconi; femicide and gender-based violence with the Coalition Against Trafficking in Women; and, newly, an initiative with Genocide Watch to detect online hate speech and genocidal incitement and answer it with counter-speech in real time. We then describe the method the lab uses to bring graduate students onto new tools and concepts every month, survey the agent, supply-chain, and infrastructure research around the partnerships, and list the data partners the lab now relies on. As in every CoLab report, we state what has been validated and what has not.",
 
   stats: [
     {
@@ -157,7 +157,7 @@ export const yearInReview2026 = {
       title: "The year at a glance",
       blocks: [
         "The CoLab's working method did not change in 2026: take one question about the human condition, build the smallest instrument that can answer part of it, and write down plainly what the instrument shows and what it cannot. What changed was scale and reach. The Summer 2026 cohort of seven applied researchers took four research questions to fielded prototypes, the publications catalogue grew into a library, and partner organisations began to set the questions rather than only receive the answers.",
-        "The year opened with the Spring 2026 Ethical Tech Summit on agentic commerce and the human condition. It ran through a summer of evacuation, provenance, and diplomacy prototypes, a September of convenings around the 81st UN General Assembly and Climate Week NYC, and an autumn of new work on gender-based violence, supply chains, and the accountability of AI agents. The lab's monthly newsletter launched in July.",
+        "The year opened with the Spring 2026 Ethical Tech Summit on agentic commerce and the human condition. It ran through a summer of evacuation, provenance, and diplomacy prototypes, a September of convenings around the 81st UN General Assembly and Climate Week NYC, and an autumn of new work on gender-based violence, supply chains, and the accountability of AI agents, closing with the start of an initiative against online genocidal incitement. The lab's monthly newsletter launched in July.",
         {
           lead: "How this review was compiled.",
           text: "Every figure here is taken, on 29 November 2026, from the CoLab's public repositories and the GitHub API, its publications catalogue, and its newsletter, and carries the caveats those sources carry. Work held in private repositories is not described. Six repositories in the Lab Director's own account are included at his selection and are marked as such.",
@@ -385,18 +385,39 @@ export const yearInReview2026 = {
     },
 
     // ── 06 ────────────────────────────────────────────────────────────
+    // The initiative's aim is as described by the Lab Director (29 Nov 2026).
+    // Nothing has been built or evaluated yet; keep every sentence here at
+    // that level until a concept document exists to cite.
     {
       id: "genocide-watch",
       number: "06",
-      title: "Beginning: work with Genocide Watch",
+      title: "Beginning: AI against genocidal incitement",
       partner: "With Genocide Watch",
       blocks: [
-        "As the year closes, the CoLab is beginning work with Genocide Watch, the organisation founded by Gregory H. Stanton whose Ten Stages of Genocide model is widely used to recognise the processes that precede mass atrocity, and to argue for prevention while it is still possible.",
-        "The scope of the collaboration is being defined, and this review makes no claim about what it will build. The lab enters the conversation with relevant method already in hand: early-warning and referral design from the Malawi Voice Data Commons and its Mawu dashboard, where a human decides every referral; daily severity measurement from the Mariupol model, which attributes conduct to its sources rather than adjudicating it; and NameBridge, a cross-border name-intelligence concept for missing-person search in the Fraternity programme, whose first phase is a threat model, a data-protection pre-assessment, data rules, and an ethics-review analysis.",
         {
-          quote:
-            "The principles the lab applies elsewhere will frame the scoping: sources named, uncertainty stated, patterns rather than profiles.",
+          feature: {
+            kicker: "New initiative · Genocide Watch",
+            title: "Detect incitement, answer it in real time",
+            credit: "Beginning as 2026 closes",
+            highlight: true,
+            body: [
+              "With Genocide Watch, the CoLab is beginning an initiative to develop artificial intelligence tools that ==detect online hate speech and genocidal incitement and respond with counter-speech in real time.==",
+              "Genocide Watch was founded by Gregory H. Stanton, whose Ten Stages of Genocide model is widely used to recognise the processes that precede mass atrocity. In that model, dehumanising hate propaganda and polarising speech come early, which is why speech is where prevention can begin, and why it now has to watch the places that speech travels fastest.",
+            ],
+            findingsLabel: "Questions the work has to answer first",
+            findings: [
+              "How often a detector is wrong, in which languages and dialects, and about whom. A false accusation of incitement is itself a harm.",
+              "Who decides before anything is said in reply. In the CoLab's Mawu referral design, a human decides every referral.",
+              "Whether counter-speech reduces harm, measured rather than assumed, and how a reply avoids amplifying what it answers.",
+              "How the system itself could be turned to surveillance or censorship, assessed before it is built.",
+            ],
+            note: "Beginning. No tool has been built or evaluated, and this review makes no claim about accuracy or effect.",
+            links: [
+              { label: "Genocide Watch", href: "https://www.genocidewatch.com/" },
+            ],
+          },
         },
+        "The lab brings method already in hand. Mawu, from the Malawi Voice Data Commons, routes reported incidents to responders with consent gates and a human decision on every referral. Energy Cyber Society runs a town of language-model agents that verify the day's news against primary sources and argue about it. NameBridge, in the Fraternity programme, began with a threat model, a data-protection pre-assessment, data rules, and an ethics-review analysis rather than code. And the Ariane 501 lab is a standing reminder for any detector: a million green tests of the wrong world can all pass.",
       ],
     },
 
@@ -672,7 +693,11 @@ export const yearInReview2026 = {
                 "Partner, gender-based violence",
                 "GBV Patterns",
               ],
-              ["Genocide Watch", "New collaboration", "Scoping under way"],
+              [
+                "Genocide Watch",
+                "New initiative, beginning",
+                "AI tools to detect online hate speech and genocidal incitement and respond with counter-speech in real time",
+              ],
               [
                 "Sayari",
                 "Data partner, used regularly",
@@ -711,7 +736,7 @@ export const yearInReview2026 = {
             "Most prototypes described here are research artifacts, not operational tools. Several run on synthetic data or committed fixtures, including the 3D simulation's modelled populations outside Mariupol, Felementum's company network, and DPA's register lookups.",
             "Validation varies. After the Corridor states which evacuation prototypes are validated, which are built but unvalidated, and which are proposed; consult it before relying on any of them.",
             "Figures are as reported in the cited repositories and publications on 29 November 2026, and inherit their caveats. Repository metrics are counts of activity, not of quality.",
-            "Work with Genocide Watch is at the scoping stage, and nothing is claimed about its outputs.",
+            "The initiative with Genocide Watch is beginning. No detection or counter-speech tool has been built or evaluated, and nothing is claimed about its accuracy or effect.",
             "Work held in private repositories, and partners' own work outside the CoLab's repositories, is not described.",
             "Repositories in the Lab Director's personal account are independent work informed by the lab, not cohort output.",
           ],
@@ -725,7 +750,7 @@ export const yearInReview2026 = {
       number: "13",
       title: "Looking ahead to 2027",
       blocks: [
-        "The next steps are already written down. NameBridge's first phase runs to the end of the fall semester. GBV Patterns' backlog holds everything CATW has asked for that is not yet built. DPA's capture stage waits to be wired into its pipeline. Wayfinder is building its first milestone, Frontier Half-Life is out for review, and scoping with Genocide Watch continues. The teaching cadence will keep its monthly rhythm.",
+        "The next steps are already written down. NameBridge's first phase runs to the end of the fall semester. GBV Patterns' backlog holds everything CATW has asked for that is not yet built. DPA's capture stage waits to be wired into its pipeline. Wayfinder is building its first milestone, Frontier Half-Life is out for review, and the initiative with Genocide Watch begins the way the lab's projects do, concept first, with the evaluation designed before any model is trained. The teaching cadence will keep its monthly rhythm.",
         "The question remains the one the lab was founded on: how emerging technology can measurably improve the human condition, and how to say honestly when it does not.",
       ],
     },
@@ -783,7 +808,7 @@ export const yearInReview2026 = {
   social: {
     title: "Annual Review 2026 · NYU Ethical Tech CoLab",
     description:
-      "Four cities evacuated by AI agents, a passport for artworks of uncertain origin, the femicides New York cannot count, and new work with Genocide Watch. The CoLab's 2026, in review.",
+      "Four cities evacuated by AI agents, a passport for artworks of uncertain origin, the femicides New York cannot count, and a new initiative with Genocide Watch against online genocidal incitement. The CoLab's 2026, in review.",
     image: {
       src: `/publications/${YEAR_IN_REVIEW_SLUG}/social-preview.png`,
       width: 1200,
@@ -793,7 +818,7 @@ export const yearInReview2026 = {
   },
 
   linkedin: {
-    blurb: `Our 2026 Annual Review is out. AI agents evacuating four cities, built on Teresa Cantero's IHL research. Provenance passports with the Art & Antiquities Blockchain Consortium. A femicide evidence platform with CATW. The start of work with Genocide Watch. And 55 open repositories behind it all. Read, copy, or download: ${yearInReviewUrl}`,
+    blurb: `Our 2026 Annual Review is out. AI agents evacuating four cities, built on Teresa Cantero's IHL research. Provenance passports with the Art & Antiquities Blockchain Consortium. A femicide evidence platform with CATW. And a new initiative with Genocide Watch: AI that detects online hate speech and genocidal incitement and answers it with counter-speech. All on 55 open repositories behind it all. Read, copy, or download: ${yearInReviewUrl}`,
 
     post: `2026 at the NYU Ethical Tech CoLab, in one read.
 
@@ -810,8 +835,8 @@ Five prototypes consolidated into one passport and one disclosure model, with 34
 Femicide and gender-based violence, with the Coalition Against Trafficking in Women
 GBV Patterns asks why no US state names femicide in law. In New York, a woman killed in the sex trade has no category to be counted in. Unknown is not zero.
 
-Beginning: work with Genocide Watch
-Scoping is under way.
+Beginning: AI against genocidal incitement, with Genocide Watch
+A new initiative to develop AI tools that detect online hate speech and genocidal incitement and respond with counter-speech in real time. It starts where all our work does: concept first, with the hard questions up front. How often is a detector wrong, and about whom? Who decides before anything is said in reply? Does counter-speech actually reduce harm?
 
 How students get up to speed
 A helper guide for each tool and a hands-on lab for each new concept, about once a month: GitHub and Pages in July, our Project Startup Guide in September, Monte Carlo testing in October, reverse stress testing in November. At our Climate Week build day, around sixty people learned MCP servers in a morning and demoed working tools by the afternoon.
