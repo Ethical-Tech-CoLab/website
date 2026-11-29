@@ -29,9 +29,11 @@ const REPORTS = ["after-the-corridor", "what-is-ethical-ai"];
 
 const cli = join(root, "node_modules/read-as-book/bin/render-pages.mjs");
 
-/** after-the-corridor -> afterTheCorridorBook */
+/** after-the-corridor -> afterTheCorridorBook, year-in-review-2026 ->
+ *  yearInReview2026Book. Digits after a dash join too, or the name is not a
+ *  valid identifier. */
 function exportName(slug) {
-  const camel = slug.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  const camel = slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
   return `${camel}Book`;
 }
 

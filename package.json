@@ -18,7 +18,8 @@
     "sync:newsletter": "node scripts/sync-newsletter.mjs",
     "export:haste-paper": "node scripts/export-haste-paper.mjs",
     "render:book": "node scripts/render-report-pages.mjs",
-    "render:books": "node scripts/render-report-books.mjs"
+    "render:books": "node scripts/render-report-books.mjs",
+    "render:social": "node scripts/render-social-card.mjs"
   },
   "dependencies": {
     "motion": "^12.42.2",

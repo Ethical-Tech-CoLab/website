@@ -356,6 +356,9 @@ export const researchAreas: ResearchArea[] = [
  *  Guidelines because they are advice on doing the work, not findings about a
  *  domain. Every publication must carry one of these. */
 export const publicationTopics = [
+  // The lab's own annual account of its work leads the catalogue: it is the
+  // map of everything on the shelves below, so it is the natural first read.
+  "Year in review",
   // AI itself leads: the foundational framing paper, what AI costs the
   // planet, and what it does to research practice. These are about the
   // technology rather than about a field it is applied to, so they are the
@@ -415,6 +418,23 @@ export const publications = {
     // placeholders were removed rather than left advertising an empty link.
     // `index` is a React key and cover-art seed only — never shown — so the
     // gap is invisible and renumbering would reshuffle every cover.
+    {
+      // The annual review. Its body, PDF, social card and LinkedIn copy all
+      // come from src/content/publications/year-in-review-2026.ts.
+      index: "34",
+      area: "Year in review",
+      topic: "Year in review",
+      question:
+        "What did the CoLab build in 2026, with whom, and what can it honestly claim?",
+      title:
+        "Annual Review 2026: Research, Prototypes, and Partnerships at the Intersection of Emerging Technology and the Human Condition",
+      summary:
+        "Four cities evacuated by AI agents, a passport for artworks of uncertain origin, the femicides New York cannot count, and a new initiative with Genocide Watch to detect online genocidal incitement and answer it with counter-speech. The review reads the CoLab's year through its partnerships with Teresa Cantero (Universidad Carlos III de Madrid), the Art & Antiquities Blockchain Consortium and SDA Bocconi, the Coalition Against Trafficking in Women, and Genocide Watch; counts what the lab put in the open, from its first website to 55 public repositories and 48 live sites; sets out the monthly method that brings students onto new tools and concepts; and states what remains unvalidated. Written to be read on the site, pasted into an email, or downloaded as a PDF.",
+      status: "Published",
+      date: "November 2026",
+      // Internal route (starts with "/") — rendered on-site, see the card logic.
+      url: "/publications/year-in-review-2026",
+    },
     {
       // The CoLab's foundational framing paper. Filed under Artificial
       // Intelligence and placed first in `items` so it leads that shelf, and
