@@ -496,7 +496,11 @@ export const yearInReview2026 = {
         },
         {
           lead: "Agents that must agree.",
-          text: "The Diplomatic Simulator sets AI delegations, each with confidential instructions, to negotiate five crises; across every Monte Carlo trial, no comprehensive settlement was reached. The Only Winning Move rebuilt WarGames (1983) around a real language model and found structured output effectively solved, while the models' reluctance to escalate stalled a quarter of games. Agentic Language Development pre-registers nineteen experiments on whether two isolated agents can invent a grounded, auditable language; none has yet been run, and the project says so on its front page.",
+          text: "The Diplomatic Simulator sets AI delegations, each with confidential instructions, to negotiate five crises; across every Monte Carlo trial, no comprehensive settlement was reached. The Only Winning Move rebuilt WarGames (1983) around a real language model and found structured output effectively solved, while the models' reluctance to escalate stalled a quarter of games.",
+        },
+        {
+          lead: "Can Agents Develop Their Own Language?",
+          text: "Agentic Language Development asks whether two isolated agents can invent a grounded, auditable language through shared experience, using a controlled non-human symbol channel and independently maintained language ledgers. It sets out nineteen planned experiments and is in foundation implementation; no experiment results are claimed. For pretrained language models, the question concerns a new shared external protocol, not language acquisition by language-naive agents.",
         },
         {
           lead: "Agents in a town.",
@@ -508,7 +512,7 @@ export const yearInReview2026 = {
         },
         {
           lead: "Supply chains.",
-          text: "Felementum, launched in November, is a 3D explorer for N-tier supply chains, following materials from manufacturers through integrators, component makers, and refiners down to the mines, surfacing systemic suppliers and single-country dependencies on synthetic company data. The Forced Labor Structural Risk Index, which scores 184 countries across 43 indicators, remains the lab's reference measure.",
+          text: "Felementum, launched in November, is a 3D explorer for N-tier supply chains, following materials from manufacturers through integrators, component makers, and refiners down to the mines, surfacing systemic suppliers and single-country dependencies on synthetic company data. The Forced Labor Structural Risk Index, which scores 184 countries across 43 indicators, remains the lab's reference measure. Neocloud Supply OS, independent work from the Director's account, extends these themes into a proposed agent-first supply chain for AI infrastructure; its demonstration is simulated and no production system is claimed.",
         },
         {
           lead: "The public realm.",
@@ -694,6 +698,11 @@ export const yearInReview2026 = {
                 "GBV Patterns",
               ],
               [
+                "Ruchira Gupta, Apne Aap Women Worldwide",
+                "Collaborator, human dignity",
+                "Speaker at Centering Human Dignity in the Age of AI, organised with Apne Aap and co-sponsored by the CoLab",
+              ],
+              [
                 "Genocide Watch",
                 "New initiative, beginning",
                 "AI tools to detect online hate speech and genocidal incitement and respond with counter-speech in real time",
@@ -757,7 +766,7 @@ export const yearInReview2026 = {
   ] as YirSection[],
 
   acknowledgements:
-    "With thanks to the Summer 2026 cohort, Carolina de Almeida Pernambuco Moron, Christine Lumen, Alana Robertson, Melanie MacKew, Carlos D. Ruiz, India Clarke, and Yago Rocha; to our advisors Teresa Cantero, Sylvia G. Maier, Brianna Gabaldon, and Nathaniel Fossella; to resident fellows Alex Du and Carolina de Almeida Pernambuco Moron; to collaborators Susan de Menil and Adeline Daab; to our colleagues at CATW, AABC, SDA Bocconi, and Genocide Watch; to Sayari, Tradeverifyd, and Tavily; to NYU School of Professional Studies Dean Angie Kamath; and to Microsoft, our founding partner.",
+    "With thanks to the Summer 2026 cohort, Carolina de Almeida Pernambuco Moron, Christine Lumen, Alana Robertson, Melanie MacKew, Carlos D. Ruiz, India Clarke, and Yago Rocha; to our advisors Teresa Cantero, Sylvia G. Maier, Brianna Gabaldon, and Nathaniel Fossella; to resident fellows Alex Du and Carolina de Almeida Pernambuco Moron; to collaborators Susan de Menil, Adeline Daab, and Ruchira Gupta; to our colleagues at CATW, AABC, SDA Bocconi, and Genocide Watch; to Sayari, Tradeverifyd, and Tavily; to NYU School of Professional Studies Dean Angie Kamath; and to Microsoft, our founding partner.",
 
   disclaimer:
     "The Ethical Tech CoLab is a research initiative of the NYU School of Professional Studies Center for Global Affairs, conducted in collaboration with Microsoft. Views and findings are those of the researchers and do not represent the official positions of New York University, Microsoft, or any partner institution. Projects and prototypes are experimental applied research, provided as is. Third-party names and trademarks are the property of their owners.",
@@ -786,7 +795,7 @@ export const yearInReview2026 = {
     { ref: "Ethical Tech CoLab (2026). The Agentic Behavior Observatory.", url: pub("agentic-behavior-observatory") },
     { ref: "Ethical Tech CoLab (2026). The Diplomatic Simulator.", url: pub("diplomatic-simulator") },
     { ref: "Ethical Tech CoLab (2026). The Only Winning Move.", url: pub("war-games") },
-    { ref: "Ethical Tech CoLab (2026). Agentic Language Development.", url: pub("agentic-language-development") },
+    { ref: "Ethical Tech CoLab (2026). Can Agents Develop Their Own Language? Agentic Language Development.", url: gh("agentic-language-development") },
     { ref: "Ethical Tech CoLab. Energy Cyber Society.", url: gh("energy-cyber-society") },
     { ref: "Ethical Tech CoLab (2026). AI Model Performance.", url: pub("ai-models-research") },
     { ref: "Ethical Tech CoLab (2026). Frontier Half-Life, v0.4 review draft.", url: gh("frontier-half-life") },

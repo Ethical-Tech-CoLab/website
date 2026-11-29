@@ -52,6 +52,7 @@ export function MobileNavSidebar() {
   const drawer = (
     <>
       <div
+        data-site-mobile-nav
         aria-hidden={!open}
         onClick={() => setOpen(false)}
         className={`fixed inset-0 z-40 bg-background/60 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
@@ -60,6 +61,7 @@ export function MobileNavSidebar() {
       />
 
       <aside
+        data-site-mobile-nav
         aria-hidden={!open}
         className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[80vw] flex-col border-r border-border bg-background px-6 pb-8 pt-24 shadow-2xl transition-transform duration-300 ease-out md:hidden ${
           open ? "translate-x-0" : "-translate-x-full"
