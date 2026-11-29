@@ -320,6 +320,12 @@ export const yearInReview2026 = {
           feature: {
             kicker: "Consolidation · AABC × SDA Bocconi",
             title: "DPA: one passport, one score, one disclosure model",
+            preview: {
+              src: `${PREVIEWS}/dpa.jpg`,
+              width: 1200,
+              height: 600,
+              alt: "DPA social preview: the title Digital Passport for Artworks beside its five role chips (public, source community, museum, enforcement, holder) and two score cards. The Bura askos scores 58 and is structurally uncovered; the Getty Bronze scores 28 and is well covered.",
+            },
             body: [
               "In August the lab consolidated five separate prototypes from the AABC and SDA Bocconi programme into a single working monorepo, with 342 tests passing across ten packages and a live site. A passport here is neither a certificate of authenticity nor a title deed. It is one signed record that can be shown to five different roles, from the public and museums to enforcement and source communities, without trusting anyone downstream to redact it correctly.",
               "Its central finding is counterintuitive: ==a score of 58 can be worse than a score of 28.== The Getty Bronze scores 28 and is well covered, because the registers that ought to hold it looked and found consistent records. The Bura askos scores 58 and is structurally uncovered, because no register could ever have named an object from an unrecorded excavation. A score shown without its coverage class does not merely lose information; it inverts.",
@@ -350,6 +356,12 @@ export const yearInReview2026 = {
             kicker: "Partner platform · CATW",
             title: "GBV Patterns",
             highlight: true,
+            preview: {
+              src: `${PREVIEWS}/gbv-patterns.jpg`,
+              width: 1200,
+              height: 600,
+              alt: "GBV Patterns social preview: the headline Femicide in New York State over a dark field of drawn silhouettes of women and men around a globe of points, with the Ethical Tech CoLab and Coalition Against Trafficking in Women logos.",
+            },
             body: [
               "Many countries now name femicide in criminal law. No US state does. GBV Patterns, built by the CoLab with the Coalition Against Trafficking in Women, is an advocacy and research platform that looks at the world and lands on New York, which has the data, the courts, and the advocates to become the first US state to name femicide in law, including the killing of women in the sex trade.",
               "New York counts domestic-violence homicides by borough and relationship, but a woman killed by a buyer, a pimp, or a trafficker has no category to be counted in. ==The number of such deaths is unknown, not zero.==",
