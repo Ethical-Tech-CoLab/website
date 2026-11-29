@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETC Design System</title>
+<link rel="icon" href="icon0.svg" sizes="any" type="image/svg+xml">
+<link rel="icon" href="icon1.png" sizes="256x256" type="image/png">
+<link rel="apple-touch-icon" href="apple-icon.png" sizes="256x256" type="image/png">
 <meta name="description" content="Replicate the Ethical Tech CoLab identity: live color tokens, real fonts, translucent navigation, pointer-driven 3D cards, and project footer recipes.">
 <script>
   try {
@@ -95,7 +98,7 @@
   }
   header.site .bar { display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; }
   .brand { display:flex; align-items:center; gap:.6rem; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; }
-  .brand .dot { width:26px; height:26px; border-radius:6px; background:linear-gradient(135deg,var(--glow),var(--accent)); }
+  .brand img { width:32px; height:32px; flex-shrink:0; border-radius:2px; object-fit:cover; }
   .toggle {
     font:inherit; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
     background:transparent; color:var(--foreground); border:1px solid var(--border);
@@ -339,7 +342,7 @@
 
 <header class="site">
   <div class="wrap bar">
-    <span class="brand"><span class="dot"></span>Ethical Tech CoLab — Design System</span>
+    <span class="brand"><img src="etc-logo.png" alt="" width="32" height="32" aria-hidden="true">Ethical Tech CoLab — Design System</span>
     <button class="toggle" id="themeBtn" type="button" aria-label="Toggle light and dark theme">Theme</button>
   </div>
   <nav class="wrap guide-nav" aria-label="Style guide sections">

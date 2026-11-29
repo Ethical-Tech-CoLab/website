@@ -393,7 +393,11 @@ Font CDNs are not required. Keep the monospace fallback chain for arrows and
 other glyphs outside those subsets.
 
 [`docs/design-system.html`](design-system.html) mirrors the public source for
-repository preview, adding `<base href="../public/">` for local assets.
+repository preview, adding `<base href="../public/">` for local assets and
+pointing icon links at their source files under `src/app/`. The published guide
+uses the same exported `icon0.svg`, `icon1.png`, and `apple-icon.png` as the
+website; both guide headers use `public/etc-logo.png` at 32px, not a substitute
+mark.
 After editing, refresh that mirror; the tracked static snapshot is regenerated
 using the normal build/snapshot workflow, never hand-edited. If production
 component values change, update the corresponding recipe and specimen together.
