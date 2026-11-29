@@ -18,7 +18,7 @@ export default function PrintLayout({
         html { color-scheme: light !important; }
         html, body { background: #ffffff !important; }
         body::after { content: none !important; }
-        header, footer, .site-bg, .aura { display: none !important; }
+        header, footer, .site-bg, .aura, [data-site-mobile-nav] { display: none !important; }
       `}</style>
       {children}
     </>

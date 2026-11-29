@@ -3,7 +3,7 @@
 
 export const yearInReview2026Book = {
   "generatedFrom": "report.pdf",
-  "pageCount": 20,
+  "pageCount": 21,
   "aspect": 0.7067,
   "pages": [
     "publications/year-in-review-2026/pages/p01.webp",
@@ -25,6 +25,7 @@ export const yearInReview2026Book = {
     "publications/year-in-review-2026/pages/p17.webp",
     "publications/year-in-review-2026/pages/p18.webp",
     "publications/year-in-review-2026/pages/p19.webp",
-    "publications/year-in-review-2026/pages/p20.webp"
+    "publications/year-in-review-2026/pages/p20.webp",
+    "publications/year-in-review-2026/pages/p21.webp"
   ]
 } as const;
