@@ -35,14 +35,47 @@ const spaceMono = Space_Mono({
   ],
 });
 
+const SITE_TITLE = "NYU Ethical Tech CoLab · Emerging Tech, Human Condition";
+const SITE_DESCRIPTION =
+  "A research collaboration between NYU's Center for Global Affairs and Microsoft, exploring tech interventions for migration, forced labor, IDPs and refugees.";
+
+// Absolute og:image and url, not metadataBase-relative: the root
+// metadataBase below names a custom domain that does not currently resolve
+// (BACKLOG §8), so a relative image path would resolve to a dead link when a
+// crawler tries to load it. Same workaround as the Annual Review page
+// (src/app/publications/year-in-review-2026/page.tsx). Once the domain
+// resolves, this and metadataBase should both move back to it together.
+const SITE_URL = "https://ethical-tech-colab.github.io/website";
+const socialImage = `${SITE_URL}/social-preview.jpg`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://ethicaltechlab.org"),
   title: {
-    default: "NYU Ethical Tech CoLab · Emerging Tech, Human Condition",
+    default: SITE_TITLE,
     template: "%s · NYU Ethical Tech CoLab",
   },
-  description:
-    "A research collaboration between NYU's Center for Global Affairs and Microsoft, exploring tech interventions for migration, forced labor, IDPs and refugees.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "NYU Ethical Tech CoLab",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: socialImage,
+        width: 1200,
+        height: 800,
+        alt: "NYU Ethical Tech CoLab: emerging tech, human condition. A research collaboration between NYU and Microsoft, beside an evacuation-simulation dashboard graphic and the figures 23 researchers, 25 demos, 31 reports.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [socialImage],
+  },
 };
 
 export default function RootLayout({
