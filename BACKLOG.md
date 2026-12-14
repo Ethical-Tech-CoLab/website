@@ -865,3 +865,6 @@ Open polish:
 - [ ] Luma events refresh by hand: run `npm run sync:luma`, commit
       `src/content/luma-events.json`, redeploy. (Automating it needs a
       `deploy.yml` step, and the gh token lacks `workflow` scope.)
+- [ ] **Request the website and demo from the hackathons.** Ask each hackathon
+      team for their project website and demo link, then add them to the
+      site (Live Demos / Media and Events). Not started; no teams contacted yet.
