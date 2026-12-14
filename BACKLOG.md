@@ -856,3 +856,12 @@ Open polish:
       interaction was not automated-tested — verify visually once in `npm run
       dev` (build, types, and static export are all clean).
 - [ ] Consider a first-open hint/affordance that the corners are draggable.
+
+## 12. Newsletter button + Luma events — added 2026-12-14
+
+- [ ] **Fix the "Join the newsletter" button.** Reported broken; not yet
+      investigated (check `src/components/NewsletterSignup.tsx` and the CTA
+      that links to `/newsletter`).
+- [ ] Luma events refresh by hand: run `npm run sync:luma`, commit
+      `src/content/luma-events.json`, redeploy. (Automating it needs a
+      `deploy.yml` step, and the gh token lacks `workflow` scope.)

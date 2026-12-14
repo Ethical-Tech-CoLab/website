@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Link } from "next-view-transitions";
 import { about, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -50,6 +51,25 @@ export default function ContactPage() {
               >
                 Ethical Tech CoLab ↗
               </a>
+            </div>
+
+            <div>
+              <p className="text-sm text-muted">Events (Luma)</p>
+              <a
+                href={site.social.luma}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block text-xl font-semibold tracking-tight transition-colors hover:text-accent"
+              >
+                Ethical Tech CoLab on Luma ↗
+              </a>
+              <p className="mt-1 text-sm text-muted">
+                Follow the calendar, or browse upcoming and past events on{" "}
+                <Link href="/media" className="text-accent underline-offset-4 hover:underline">
+                  Media and Events
+                </Link>
+                .
+              </p>
             </div>
 
             <div>

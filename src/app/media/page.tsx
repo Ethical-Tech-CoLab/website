@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { media } from "@/content/site";
 import { SectionTabs } from "@/components/SectionTabs";
+import { LumaEvents } from "@/components/LumaEvents";
 import { SlideDeck } from "@/components/SlideDeck";
 import { Reveal } from "@/components/motion/Reveal";
 import { asset } from "@/lib/asset";
@@ -10,7 +11,7 @@ function resolveMediaHref(href: string) {
 }
 
 export const metadata: Metadata = {
-  title: "Media",
+  title: "Media and Events",
   description:
     "The Ethical Tech Summit — a semesterly convening at the intersection of emerging technology, human-rights policy, and global affairs. Past summits, partners, and moments from the room.",
 };
@@ -87,9 +88,11 @@ export default function MediaPage() {
           })}
         </div>
 
+        <LumaEvents />
+
         <Reveal>
           <h2 className="mt-20 font-heading text-2xl uppercase tracking-wide">
-            Past events
+            Summits &amp; earlier events
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">

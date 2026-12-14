@@ -15,6 +15,7 @@
     "optimize:images": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/optimize-images.mjs",
     "check:snapshot": "bash scripts/check-snapshot-sync.sh",
     "sync:static": "bash scripts/sync-static-site.sh",
+    "sync:luma": "node scripts/sync-luma.mjs",
     "sync:newsletter": "node scripts/sync-newsletter.mjs",
     "export:haste-paper": "node scripts/export-haste-paper.mjs",
     "render:book": "node scripts/render-report-pages.mjs",
