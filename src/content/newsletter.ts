@@ -13,10 +13,17 @@ export type NewsletterIssue = {
 export const newsletterIssues: NewsletterIssue[] = [
   {
     slug: "2026-11",
-    edition: "October and November 2026 · Edition 04",
-    date: "October and November 2026",
+    edition: "November 2026 · Edition 05",
+    date: "November 2026",
     blurb:
-      "The IRC counts what its AI projects reach, an open flood-warning model for Ghana, a wildfire benchmark where nothing beats the baseline, the EU AI Act and Forced Labour Regulation status, and the Opportunity Board.",
+      "The IRC counts what its AI projects reach, an open flood-warning model for Ghana, the UN trafficking report, the CoLab Build Day and Summit at the Microsoft Garage, and the Opportunity Board.",
+  },
+  {
+    slug: "2026-10",
+    edition: "October 2026 · Edition 04",
+    date: "October 2026",
+    blurb:
+      "Indigenous-led language AI, Global Fishing Watch's due-diligence guide, why machine-written crisis reports that look complete are not, the UFLPA entity list update, and the Opportunity Board.",
   },
   {
     slug: "2026-09",

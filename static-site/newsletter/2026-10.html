@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical Tech CoLab · Monthly Intelligence Brief · October 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background:#120c1a; --surface:#1b1226; --card:#201630; --secondary:#3b1878;
+  --foreground:#f3eefb; --muted:rgba(233,228,244,0.62);
+  --border:rgba(139,92,246,0.26); --border-strong:rgba(200,240,75,0.4);
+  --accent:#c8f04b; --accent-ink:#141414; --glow:#7b5cff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--background);color:var(--foreground);font-family:'Space Mono',Menlo,monospace;font-size:15px;line-height:1.65;padding:0 16px 64px;}
+.wrap{max-width:680px;margin:0 auto;}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border-strong);}
+a:hover{border-bottom-color:var(--accent);}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:0.03em;}
+.masthead{padding:56px 0 32px;text-align:left;border-bottom:1px solid var(--border);position:relative;}
+.masthead .kicker{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:0.28em;margin-bottom:14px;}
+.masthead h1{font-size:56px;line-height:0.95;margin-bottom:6px;}
+.masthead h2{font-size:26px;color:var(--glow);margin-bottom:16px;}
+.edition{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;padding:3px 12px;text-transform:uppercase;letter-spacing:0.12em;}
+.tagline{color:var(--muted);margin-top:18px;font-size:14px;font-style:italic;}
+.section{margin-top:52px;}
+.section-label{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.section-label .bar{width:26px;height:4px;background:var(--accent);}
+.section-label h2{font-size:34px;}
+.section-sub{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:0.18em;margin-bottom:22px;}
+.story{background:var(--card);border:1px solid var(--border);padding:26px 26px 22px;margin-bottom:20px;border-radius:4px;}
+.story h3{font-size:24px;margin-bottom:2px;}
+.story .dek{color:var(--glow);font-size:13px;font-weight:700;margin-bottom:12px;}
+.story p{margin-bottom:12px;}
+.why{border-left:3px solid var(--accent);padding-left:14px;margin:14px 0;color:var(--muted);}
+.why strong{color:var(--foreground);}
+ul{list-style:none;margin:8px 0 12px;}
+ul li{padding-left:20px;position:relative;margin-bottom:6px;}
+ul li::before{content:"◆";color:var(--accent);position:absolute;left:0;font-size:9px;top:6px;}
+.checks li::before{content:"✔";color:var(--accent);font-size:12px;top:2px;}
+.src{font-size:12.5px;color:var(--muted);margin-top:8px;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;}
+th{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.05em;text-align:left;color:var(--accent);border-bottom:1px solid var(--border-strong);padding:8px 10px 8px 0;}
+td{border-bottom:1px solid var(--border);padding:10px 10px 10px 0;vertical-align:top;}
+.pill{display:inline-block;background:var(--secondary);color:var(--foreground);font-size:11px;padding:2px 10px;border-radius:99px;margin:2px 4px 2px 0;}
+a.pill{color:var(--foreground);border-bottom:none;}
+a.pill:hover{color:var(--accent);}
+.deadline{color:var(--accent);font-weight:700;}
+.note{background:var(--surface);border:1px dashed var(--border);padding:16px 18px;font-size:13px;color:var(--muted);margin:16px 0;border-radius:4px;}
+.placeholder{color:var(--glow);font-weight:700;}
+.rating{font-size:20px;letter-spacing:4px;}
+.footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;}
+.join a{margin-right:6px;}
+.qom{background:linear-gradient(135deg,var(--secondary),var(--card));border:1px solid var(--border-strong);padding:24px;border-radius:4px;}
+.qom h3{font-size:22px;color:var(--accent);margin-bottom:8px;}
+
+/* --- signup form (landing page) --- */
+.signup{background:var(--card);border:1px solid var(--border-strong);border-radius:4px;padding:28px;margin-top:32px;}
+.signup h3{font-size:26px;color:var(--accent);margin-bottom:6px;}
+.signup p{color:var(--muted);font-size:14px;margin-bottom:18px;}
+.signup form{display:flex;gap:10px;flex-wrap:wrap;}
+.signup input[type=email]{flex:1 1 240px;background:var(--surface);border:1px solid var(--border);color:var(--foreground);font-family:inherit;font-size:15px;padding:12px 14px;border-radius:4px;}
+.signup input[type=email]:focus{outline:none;border-color:var(--accent);}
+.signup button{background:var(--accent);color:var(--accent-ink);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.06em;border:none;padding:12px 26px;border-radius:4px;cursor:pointer;}
+.signup button:hover{filter:brightness(1.08);}
+.issue-list{list-style:none;margin:8px 0;}
+.issue-list li{padding-left:20px;position:relative;margin-bottom:10px;}
+.issue-list li::before{content:"▶";color:var(--accent);position:absolute;left:0;font-size:10px;top:5px;}
+@media(max-width:520px){.masthead h1{font-size:42px;}.section-label h2{font-size:28px;}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">NYU · Center for Global Affairs</div>
+    <h1>Ethical Tech CoLab</h1>
+    <h2>Monthly Intelligence Brief</h2>
+    <span class="edition">October 2026 · Edition 04</span>
+    <p class="tagline">Exploring how technology is creating measurable impact for people, communities, and the planet.</p>
+  </header>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>👋 Editor's Note</h2></div>
+    <p>October's strongest stories were about who owns the data and who checks the output. An Indigenous-led project is building language tools whose data stays with the communities, Global Fishing Watch published a guide that tells buyers its data is "a starting point for inquiry, not definitive proof," and a new paper found that machine-written crisis reports look complete while reproducing only a small share of the official figures. Our mission is unchanged: highlight technology that creates positive societal impact.</p>
+    <p>Let's dive in.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🌍 Ethical Tech CoLab Updates</h2></div>
+    <h3 style="font-size:24px;margin:26px 0 10px;">📢 This month</h3>
+    <ul><li><strong>October 8: transit joins the 3D Agentic Evacuation Simulation.</strong> The <a href="https://github.com/Ethical-Tech-CoLab/3d-agentic-evacuation-simulation">simulation</a> added real Lower Manhattan stations and landings, so a synthetic population now chooses among five road routes and seven transit routes, and the weather and the clock can shut transit exits. It runs four cities (Mariupol, Lower Manhattan, the Las Vegas Strip, and Downtown Miami and Brickell), each on its real OpenStreetMap road network, with cohort figures from the Census Bureau for the three US cities.</li><li><strong>October 12: Evacuation Inform Index.</strong> The <a href="https://ethical-tech-colab.github.io/evacuation-inform-index-carolina/">index</a> began flagging road-blockage items whose route lies in another country's sub-national area, so a closure in one place no longer scores a neighbour. Its research report now notes a sensitivity finding about how the weights behave. <a href="https://github.com/Ethical-Tech-CoLab/evacuation-inform-index-carolina/blob/main/EII-Paper.md">Research report →</a></li><li><strong>October 12: diplomatic simulator.</strong> The <a href="https://github.com/Ethical-Tech-CoLab/diplomatic-simulator">AI negotiation table</a> now runs six scenarios, with a settleability check and flags for cases where walking away beats the deal on the table.</li><li><strong>October 4: the Project Startup Guide.</strong> The website's Guidelines page now opens with a guide that takes a project from idea to shipped. <a href="https://ethical-tech-colab.github.io/website/">Guidelines →</a></li><li><strong>October 6: SPRAWL.nyc Hacker Community Meetup.</strong> The CoLab listed the Anniversary Edition meetup for its community; registration ran through SPRAWL's own Luma page. <a href="https://luma.com/g0ep3090">Event page →</a></li></ul>
+    <h3 style="font-size:24px;margin:26px 0 10px;">Coming soon</h3>
+    <p><strong>November 2:</strong> NYU x Columbia @Microsoft Product Vision Pitch Night · <strong>November 6:</strong> Open House and Coworking at the Microsoft Garage · <strong>November 19 and 20:</strong> the NYU x Microsoft Ethical Tech Hackathon and Summit. All are on our <a href="https://luma.com/ethical-tech-colab">Luma calendar</a>.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🚀 AI for Good</h2></div>
+    <div class="section-sub">The stories everyone should know</div>
+    <div class="story">
+      <h3>🗣 An Indigenous-led project builds language AI that the communities own</h3>
+      <div class="dek">FLAIR works with four nations, and the data stays with them</div>
+    <p>On October 28, Simon Fraser University announced First Languages AI Reality (FLAIR), housed at its Digital Democracies Institute and the Cedar Supercomputing Centre and led by co-founders Caroline Running Wolf (director) and Michael Running Wolf (lead architect). It works with four communities: Gwich'in, Kwakwaka'wakw, Makah Tribe, and Yawanawá. The release says everything co-developed stays community property and each community keeps full sovereignty over its data. Language datasets, audio paired with text, are curated by the communities, and the tools are designed to run on local devices, online or offline. The release cites UNESCO figures that more than 40 percent of the world's languages are endangered and that one disappears every two weeks, and notes that manual transcription of one hour of audio can take up to 40 hours. Cisco donated the server-cluster hardware.</p>
+    <p><strong>Why it matters:</strong> Community data governance is usually argued in principle. This is a funded build where the governance rule comes first and the model second. The release discloses no funding amounts, outcomes, or licence terms, and links no repository, so we cannot say whether anything is open source.</p>
+    <div class="why"><strong>Why Ethical Tech CoLab loves it</strong>
+    <ul class="checks"><li>Community ownership and sovereignty over data, stated up front</li><li>Built with named communities, with attributed leadership</li><li>Designed to work offline, where connectivity is thin</li><li>Honest gap: no public code, outcomes, or licence yet</li></ul></div>
+    <p class="src">🔗 <a href="https://www.sfu.ca/sfunews/media/media-releases/2026/10/project-harnesses-ai-to-revive-indigenous-languages.html">Simon Fraser University media release</a></p>
+    </div>
+    <div class="story">
+      <h3>🐟 Global Fishing Watch tells seafood buyers how to use its data, and how not to</h3>
+      <div class="dek">A due-diligence guide built with FishWise and Sustainable Fisheries Partnership</div>
+    <p>On October 16, Global Fishing Watch published a practical guide to using its Vessel Viewer as a "secondary verification layer" in seafood due diligence, written by Charles Kilgour with case studies on red-flag identification, cross-referencing, supplier follow-up, and stakeholder communication. The audience is suppliers, retailers, NGOs, and fisheries managers. The guide's own caution is the point: the data is "a starting point for inquiry, not definitive proof of illegal activity." The page calls the vessel data publicly available and open-access, but does not say whether the tool is free and links no code. It addresses illegal fishing and human rights abuses; it does not call itself a forced-labor tool, and neither do we.</p>
+    <p><strong>Why it matters:</strong> Traceability tools fail when buyers treat a flag as a verdict. A guide that builds the follow-up step into the method is the part most products leave out.</p>
+    <div class="why"><strong>Why Ethical Tech CoLab loves it</strong>
+    <ul class="checks"><li>Open-access vessel data</li><li>Explicit limits on what the data can prove</li><li>Built with two practitioner organisations</li><li>Directly relevant to our supply chain work</li></ul></div>
+    <p class="src">🔗 <a href="https://globalfishingwatch.org/report/using-vessel-viewer-to-strengthen-seafood-supply-chain-due-diligence/">Guide announcement</a> · <a href="https://globalfishingwatch.org/vessel-viewer-guidance/">Guidance</a> · <a href="https://globalfishingwatch.org/vessel-viewer-tool/">Vessel Viewer</a></p>
+    </div>
+    <div class="story">
+      <h3>🔥 A wildfire benchmark finds that nothing beats the simple baseline</h3>
+    <p>On October 7 Yue Zhao and colleagues posted AI4Fire, which tests six core language models, plus a sweep of 29 more, on five wildfire tasks. A read-only SQL tool raised database accuracy substantially. But no core model beat simply repeating the current staffing count, and some open-weight models reproduced weak historical medians. The authors also found flaws in public datasets, including a fire-danger column that perfectly separates the holdout set. Prompts, responses, scores, and code are released. It is the kind of negative result that keeps deployment claims honest.</p>
+    <p class="src">🔗 <a href="https://arxiv.org/abs/2610.10946">arXiv:2610.10946</a> · <a href="https://github.com/yzhao062/AI4Fire">Code and data</a></p>
+    </div>
+    <div class="story">
+      <h3>🛠 In brief</h3>
+    <p><strong>Global Fishing Watch</strong> released a new fishing-detection model on October 21 that cuts false positives near ports and gear buoys, and added more than 5,300 anchorages across 13 countries. Lower apparent fishing estimates reflect removed false positives, not less fishing. About 72 to 76 percent of industrial vessels remain untracked, according to a 2024 <em>Nature</em> study. This is a single-outlet report; we did not reach Global Fishing Watch's own page. <a href="https://www.techtimes.com/articles/329355/20261022/global-fishing-watch-launches-first-ai-model-overhaul-75-fleet-still-dark.htm">Tech Times</a></p>
+    <p><strong>A First Nation runs its own data centre.</strong> On October 21 the Associated Press described how Wiikwemkoong Unceded Territory on Manitoulin Island, Ontario, about 4,000 people, keeps Anishinaabe language video, health data, and security footage in a data centre the size of a single-car garage, moving data off a Microsoft facility in Toronto. The chief's goal is "the ownership, access, control and possession of our information." The article describes no AI use, and leaders say they would be cautious about it, so read it as a governance story. <a href="https://www.bnnbloomberg.ca/business/technology/2026/10/21/a-first-nation-community-is-using-a-data-centre-to-preserve-its-heritage/">BNN Bloomberg</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🧭 Policy Radar</h2></div>
+    <div class="section-sub">Three governance stories we are tracking</div>
+    <p><strong>The UN human rights chief says the clock on AI regulation is ticking.</strong> On October 5, speaking at an AI and Human Rights Summit in Oxford, Volker Türk called for mandatory human rights safeguards and due diligence across the AI lifecycle and for a prohibition on machines deciding who lives and dies. He welcomed the UN Global Dialogue on AI Governance, the Independent International Scientific Panel on AI, and a joint call on frontier AI backed by 29 states and the EU. (<a href="https://news.un.org/en/story/2026/10/1168529">UN News</a>)</p>
+    <p><strong>The US adds three companies to the Uyghur forced labor entity list.</strong> The Department of Homeland Security updated the Uyghur Forced Labor Prevention Act Entity List as of October 29, adding BGI Genomics, MGI Tech, and Shenzhen BGI Technology and bringing the list to 190 entities, according to the Federal Register notice. A law firm summary says more than 24,300 shipments worth nearly US$1 billion had been denied entry as of July 31; importers generally have 30 days to respond to a detention, and listed entities can request removal at any time. (<a href="https://govinfo.gov/content/pkg/FR-2026-10-29/html/2026-22094.htm">Federal Register, October 29</a> · <a href="https://www.bhfs.com/insight/dhs-adds-three-chinese-companies-to-uflpa-entity-list-as-china-threatens-retaliation/">Brownstein summary</a>)</p>
+    <p><strong>California's new AI laws start to take effect.</strong> A Latham &amp; Watkins roundup published October 5 tracks the state's latest slate, including SB 1000 on the California AI Transparency Act, signed September 30, and SB 867, a ban on chatbot-equipped toys effective January 1, 2027. Executive Order N-9-26 asked the Government Operations Agency for recommendations by November 16. The firm's tables leave several signing and effective dates unstated, so check the bills before quoting them. (<a href="https://www.lw.com/en/insights/2026/10/newest-slate-of-ai-laws-keeps-california-at-the-forefront-of-us-regulation">Latham &amp; Watkins</a>)</p>
+    <p><strong>Also:</strong> On October 28 the Associated Press reported that New York enacted a ban on a dozen "unsafe AI companion features" for users under 18, effective January 1; the article gives no year, so we assume 2027 and have not verified it (<a href="https://clickorlando.com/business/2026/10/28/new-york-enacts-ban-on-unsafe-chatbot-behavior-with-kids-as-states-push-ai-regulation-boundaries">report</a>). We found no new October milestone for the EU AI Act or for UNHCR and IRC data policy.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🔬 Research Spotlight</h2></div>
+    <div class="section-sub">Test crisis AI against operational ground truth before trusting it</div>
+    <p>Crisis teams are testing language models on the documents they actually use. The October evidence points one way: completeness is not accuracy, and small models are often enough.</p>
+    <ul><li>Machine-written situation reports look complete but reproduce only 5.4 to 11.0 percent of same-day official figures (<a href="https://arxiv.org/abs/2610.18762">arXiv:2610.18762</a>, October 13).</li><li>Simple, efficient classifiers hold up for sorting disaster-related social media posts, and the study compares their errors (<a href="https://arxiv.org/abs/2610.24652">arXiv:2610.24652</a>, October 17).</li><li>A survey of AI for disaster response and displacement monitoring maps where the field stands; we read the abstract only (<a href="https://arxiv.org/abs/2610.21482">arXiv:2610.21482</a>, October 15).</li></ul>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🚀 Startup Spotlight</h2></div>
+    <div class="story">
+      <h3>⭐ Epoch</h3>
+    <p><strong>What they do:</strong> Epoch uses geospatial AI to trace raw materials to farms, plantations, and mines and to prepare EU due-diligence statements under the EU Deforestation Regulation. On October 26 it announced a US$4.25 million seed round led by Burnt Island Ventures and Sand River, bringing total funding to US$6.26 million, and launched a self-serve product for small businesses. It reports screening more than 12,000 suppliers for enterprise clients over six months. The regulation applies to large and medium operators from December 30, 2026 and to most micro and small operators from June 30, 2027. The coverage does not mention forced labor, so read this as deforestation traceability. <strong>Why we're watching</strong></p>
+    <ul><li>Supply chain traceability</li><li>Deforestation due diligence</li><li>Regulation-driven demand</li></ul>
+    <p><strong>Hiring:</strong> Not verified; the company site shows no open roles. 🔗 <a href="https://onestopesg.com/esg-news/epoch-ai-eudr-compliance-funding">One Stop ESG</a></p>
+    </div>
+    <div class="story">
+      <h3>⭐ Nous Research</h3>
+    <p><strong>What they do:</strong> Nous builds open-source AI agents. On October 7 to 9 it was reported to have raised a US$90 million Series B led by Robot Ventures, with Nvidia, Microsoft's M12, Samsung, Y Combinator, and others, bringing total funding to US$158 million; the Wall Street Journal reported a valuation of US$1.5 billion, which Nous did not state. The money funds a hosted business version of its free, MIT-licensed Hermes Agent. The coverage is commercial and has no humanitarian angle, so this is a pick for the open-source thread, not the impact thread. <strong>Why we're watching</strong></p>
+    <ul><li>Open-source agents</li><li>An open alternative that has to survive commercially</li></ul>
+    <p><strong>Hiring:</strong> Its careers page lists 12 roles, all in US time zones: ML engineer for evals, several software engineers, a forward deployed engineer, a data engineer, product, partnerships, and counsel. We did not identify early-career roles. <a href="https://nousresearch.com/careers">Careers →</a> 🔗 <a href="https://techfundingnews.com/nous-research-raises-90m-at-a-reported-1-5b-valuation-to-take-its-open-source-agent-to-business/">TechFundingNews</a></p>
+    <p><strong>A note on this slot:</strong> We searched for humanitarian and crisis-tech startups with news in October and found none we could verify.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>💼 Opportunity Board</h2></div>
+    <p><em>Reconstructed for late October from archived pages and dated postings; where we could not show something was open in October, we leave it out.</em></p>
+    <h3 style="font-size:24px;margin:26px 0 10px;">Fellowships and programs open now</h3>
+    <ul><li><strong>Anthropic Fellows Program, January 2027 cohort, AI Safety and Security track.</strong> Four months of full-time research, a weekly stipend of US$3,850 (or £2,310 or C$4,300) and about US$15,000 a month in compute, with locations in London, Ontario, the US, and San Francisco. Fellows need full-time work authorisation in the UK, US, or Canada; check the posting for visa terms, because the page's wording and a press report disagree. Reviewed on a rolling basis. <strong>Apply by October 30.</strong> The same company's STEM and Conceptual Reasoning Fellowships close October 28 but are PhD-level. <a href="https://job-boards.greenhouse.io/anthropic/jobs/5183044008">Posting →</a> · <a href="http://web.archive.org/web/20261028104328/https://job-boards.greenhouse.io/anthropic/jobs/5183044008">Archived October 28 snapshot →</a></li><li><strong>Mozilla Foundation Fellowships, 2027 to 2028.</strong> About ten fellows over 12 months starting June 1, 2027: US$100,000 for the track embedded in an organisation and US$125,000 for the independent track, with open infrastructure and the open web among the focus areas. <strong>Letter of Intent due December 17, 2026, 11:59pm Pacific</strong>; full applications are due March 12, 2027. Opportunity Desk wrote the call up on October 29, and we could not find an official open date, so confirm eligibility in Mozilla's FAQ. <a href="https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/">Call page →</a> · <a href="https://opportunitydesk.org/2026/10/29/mozilla-foundation-fellowships-2027-2028/">Opportunity Desk, October 29 →</a></li><li><strong>UN Young Professionals Programme, 2026 exam.</strong> Posted October 16, in the Development and Sustainability exam family. Age 32 or younger by the end of 2026, a bachelor's degree, English or French, and the nationality of a participating country; no work experience is required. <strong>Deadline: November 30, 2026.</strong> The list of participating countries is short and excludes the UK and most of the EU, India, and most of Africa, so check yours first. The UN careers page blocked us; confirm there. <a href="https://opportunitiesforyouth.org/2026/10/17/united-nations-young-professionals-programme-ypp-eligibility-application-process-exam-guide-and-how-to-prepare/?amp=1">Guide →</a> · <a href="https://careers.un.org/">careers.un.org →</a></li><li><strong>Gates Cambridge Scholarship, 2027.</strong> Full funding for postgraduate study at Cambridge. The round for US citizens resident in the US closed October 14. <strong>The international round closes December 8, 2026 or January 6, 2027, depending on the course;</strong> notification by March 8, 2027. <a href="https://www.gatescambridge.org/apply/timeline/">Timeline →</a></li><li><strong>RAND Center on AI, Security, and Technology Fellows.</strong> A reported <strong>November 1</strong> quarterly cutoff, per a third-party listing; RAND's own page lists no dates, so confirm there before you plan around it. <a href="https://www.rand.org/global-and-emerging-risks/centers/ai-security-and-technology/fellows.html">RAND CAST →</a></li></ul>
+    <p><strong>Closed this month:</strong> the Knight-Hennessy Scholars 2027 deadline was October 6, the NetHope Humanitarian AI Research Fellowship pilot closed around October 9, and the Tech Policy Press 2027 Fellowship closed September 24.</p>
+    <h3 style="font-size:24px;margin:26px 0 10px;">Watch for the next cycle</h3>
+    <ul><li><strong>Horizon Fellowship:</strong> the 2027 cohort closed August 30; applications open around July. <a href="https://www.horizonpublicservice.org/programs/fellowship">Program page →</a></li><li><strong>TechCongress:</strong> the January 2027 class has closed, and the next call opens in summer 2027. <a href="https://www.techcongress.io/apply">Apply page →</a></li><li><strong>Cambridge ERA:AI and the OpenAI Safety Fellowship:</strong> closed for their current cycles, with no next round posted.</li><li><strong>Schwarzman Scholars:</strong> the September deadline has passed; the next window runs from April to September 2027, per search results from the official site.</li><li><strong>Presidential Management Fellows:</strong> terminated by executive order. <a href="https://www.pmf.gov/become-a-pmf/overview/">PMF →</a></li></ul>
+    <h3 style="font-size:24px;margin:26px 0 10px;">Organizations hiring right now</h3>
+    <table><thead><tr><th>Organization</th><th>Role</th><th>Notes</th></tr></thead><tbody><tr><td>Recorded Future</td><td><a href="https://job-boards.greenhouse.io/recordedfuture/jobs/8534834002">Fraud Analyst</a></td><td>New York; also Boston and Washington, DC. One to two years of experience, including internships or academic research; US$78,500 to US$117,500. On its board in an October 21 snapshot. <a href="http://web.archive.org/web/20261021123626/https://job-boards.greenhouse.io/recordedfuture">Board →</a></td></tr><tr><td>TRM Labs</td><td><a href="https://www.trmlabs.com/careers/80dcf3a6-3429-485a-8f05-81173b1ea52e">All-Source Intelligence Analyst</a></td><td>Remote, DC, Maryland, and Virginia only. Seniority not confirmed, and some TRM analyst postings say they are not entry level. Same October 23 snapshot lists a <a href="https://www.trmlabs.com/careers/3a3ce52f-6949-451e-95f8-9e98019d7686">Cyber Threat Intelligence Analyst, Scams</a>, a <a href="https://www.trmlabs.com/careers/adfa1c4e-4160-4935-9988-e45f5aad78c0">GEOINT Analyst, Scams</a>, and a <a href="https://www.trmlabs.com/careers/fdab8fd4-2d27-4878-990c-c2b940340336">Global Investigator (Triage)</a>. <a href="http://web.archive.org/web/20261023113203/https://www.trmlabs.com/careers">Board →</a></td></tr><tr><td>Sayari</td><td><a href="https://job-boards.greenhouse.io/sayari">Field Intelligence Analyst</a></td><td>Four postings marked new on October 19: London, Remote UAE, Remote US, and Remote Asia-Pacific. The US posting requires a government security clearance and US citizenship. Seniority not confirmed. <a href="http://web.archive.org/web/20261019163310/https://job-boards.greenhouse.io/sayari">Board →</a></td></tr></tbody></table>
+    <p><strong>A note on this market:</strong> Control Risks showed only graduate programmes in Africa and Saudi Arabia on its October 6 page. We could not show that Kharon, Brookings, the IRC, Tradeverifyd, or CDT had early-career roles open in October; Kharon's analyst postings last dated from June and July. The intelligence-analyst lane at Recorded Future, TRM Labs, and Sayari was the open door.</p>
+    <h3 style="font-size:24px;margin:26px 0 10px;">Early career skills to build</h3>
+    <p>✅ <a href="https://www.py4e.com/">Python</a> · ✅ <a href="https://skills.github.com/">GitHub</a> · ✅ <a href="https://www.promptingguide.ai/">Prompt engineering</a> · ✅ <a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/">AI evaluation</a> · ✅ <a href="https://www.deeplearning.ai/courses/retrieval-augmented-generation-rag/">Retrieval augmented generation (RAG)</a> · ✅ <a href="https://www.kaggle.com/learn/data-visualization">Data visualization</a> · ✅ <a href="https://www.hks.harvard.edu/sites/default/files/Academic%20Dean%27s%20Office/communications_program/digital_resources/REV%202026_how_to_pol_mem.pdf">Policy writing</a> · ✅ <a href="https://digital-strategy.ec.europa.eu/en/library/assessment-list-trustworthy-artificial-intelligence-altai-self-assessment">Impact assessment methods</a> · ✅ <a href="https://modelcontextprotocol.io/">Model Context Protocol servers</a></p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🛠 Tool of the Month</h2></div>
+    <div class="section-sub">HiRO-ACEv2</div>
+    <p>The Allen Institute for AI released HiRO-ACEv2, an open emulator of a 3 kilometre storm-resolving climate model. A 100 kilometre autoregressive emulator feeds a diffusion model that downscales to 3 kilometres, producing precipitation, 10 metre winds, and sea level pressure. The paper (arXiv:2610.17693, October 13, by Anna Kwa and colleagues) reports inference cost more than 300 times lower than the physics model, distributions that match the reference out to the 99.9999th percentile, and free-running simulations that produce tropical cyclones and downslope winds. The model is on Hugging Face under Apache 2.0.</p>
+    <p><strong>Great for:</strong></p>
+    <ul class="checks"><li>Researchers who need cheap, large ensembles of extreme-weather scenarios</li><li>Teaching and prototyping with an open climate emulator</li><li>Stress-testing evacuation and early-warning plans against synthetic storms</li></ul>
+    <p><strong>Know the limits:</strong> it emulates a climate model, not observed weather; the model card says it is "not suitable for weather forecasting," was trained on about nine to ten years of simulation, is not expected to generalise to other climates, and is untested beyond 66 degrees south to 70 degrees north. The repository is about 10.9 gigabytes. We found no Ai2 announcement for this version, so the release date rests on the paper and a secondary report.</p>
+    <p><strong>Our rating:</strong> <span class="rating">⭐⭐⭐⭐</span> (one star withheld until we have run it ourselves)</p>
+    <p class="src">🔗 <a href="https://arxiv.org/abs/2610.17693">Paper</a> · <a href="https://huggingface.co/allenai/HiRO-ACEv2">Model</a> · <a href="https://diyai.io/news/hiro-acev2-extreme-weather-simulation/">DIY AI report, October 14</a></p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>📖 Paper Worth Reading</h2></div>
+    <p><strong>Looking Complete Is Not Being Grounded: Evaluating LLM Sitreps Against Human-Authored Situation Reports</strong> (<a href="https://arxiv.org/abs/2610.18762">arXiv:2610.18762</a>, October 13, 2026)</p>
+    <p>Sachin Kumar builds a 15-slot information schema from professional humanitarian situation reports, then compares 121 human-written and 261 machine-generated reports across five disasters and three hazard types. On Cyclone Idai the best machine system scores slightly above the human ceiling, but not significantly, and the ranking does not replicate with another model. Machine reports reproduce only 5.4 to 11.0 percent of same-day official figures, and provenance details such as date, organisation, and authority were missing from the professional-report coverage in every cell. Common text-similarity scores are uninformative. Caveats: the study is single-author, the annotation was LLM-assisted, only one of the judging models met the authors' agreement threshold, and the page lists no code or data.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🎙 Podcast Picks</h2></div>
+    <p><strong><a href="https://carnegieendowment.org/podcasts/the-world-unpacked/inside-the-race-to-replace-humans-with-ai">The World Unpacked: Inside the Race to Replace Humans with AI</a></strong> (October 2, 2026). Jon Bateman of the Carnegie Endowment talks with Garrison Lovely, author of <em>Obsolete</em>, who argues that leading labs are pursuing a "universal labor replacing machine," and discusses the case for a mass movement to restrain the industry.</p>
+    <p><strong><a href="https://podcasts.apple.com/us/podcast/inside-the-2026-ai-for-humanity-report-with-fast/id1478575268?i=1000796211012">Humanitarian AI Today: Inside the 2026 AI for Humanity Report with Fast Forward's Kevin Barenblat</a></strong> (October 13). Host Alexandra Pittman and Barenblat on a report covering 119 AI-powered nonprofits in 20 countries: funding gaps after launch, rising infrastructure costs, and staffing limits. Apple's page shows no year; the report is a 2026 report.</p>
+    <p><strong>Also:</strong> <em>The Road to Accountable AI</em> (Wharton) ran "Joshua Tan (Current AI): The Honda Civic Model of AI" on October 22, on public AI infrastructure built on open-source stacks and open models that aim to be reliable and affordable, not frontier-scale. <a href="https://www.iheart.com/podcast/167224768/">Show listing →</a></p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>🎬 Documentary Recommendation</h2></div>
+    <p><strong>Ghost Fleet</strong> (released 2018 to 2019), directed by Shannon Service and Jeffrey Waldron. It follows Thai activists who free enslaved fishermen on remote Indonesian islands, and the criminal network behind the trade. It is the human story behind this month's Global Fishing Watch guide: the vessel data points to where to ask questions, and this film shows what is at the end of the question. The one place we could confirm it is a 47-minute version in Al Jazeera's <em>Witness</em> strand; JustWatch lists no US streaming offers, so check availability before you plan a screening. <a href="https://www.aljazeera.com/program/witness/2020/12/2/ghost-fleet-battling-slavery-in-thailands-seafood-industry">Al Jazeera Witness →</a></p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>📚 Book of the Month</h2></div>
+    <p><strong>Co-Existence: The Next Phase of AI</strong>, by Ethan Mollick (Portfolio, October 20, 2026). The Wharton professor writes about living and working alongside machines that are sometimes smarter than we are, with practical guidance on keeping human judgment and avoiding over-reliance. If you prefer the labor question, Garrison Lovely's <em>Obsolete</em> is the book behind the Carnegie podcast above; we did not verify its edition dates. <a href="https://www.penguinrandomhouse.com/books/813026/co-existence-by-ethan-mollick">Publisher page →</a></p>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>📅 Upcoming Events</h2></div>
+    <ul><li><strong>The CoLab's November events</strong> are on our <a href="https://luma.com/ethical-tech-colab">Luma calendar</a>: <a href="https://luma.com/ou6h9p9v">Product Vision Pitch Night, November 2</a> · <a href="https://luma.com/i0hronm8">Open House and Coworking, November 6</a> · <a href="https://luma.com/iu3olulp">Ethical Tech Hackathon, November 19</a> · <a href="https://luma.com/xmopvm49">Ethical Tech Summit, November 20</a></li><li>Microsoft and TENEX Agentic Security Roadshow, October 8, New York. <a href="https://tenex.ai/event/agentic-security-roadshow/">Details →</a></li><li>AIIA Innovation Night, October 19, NYU Stern School of Business, hosted by the NYU AI Innovation Accelerator. <a href="https://luma.com/efwl737n">Event page →</a></li><li>NYC Frontier Hackathon, October 30, New York. <a href="https://luma.com/frontierNYC2">Event page →</a></li><li>NYC GeoAI Hackathon 2026, November 14, hosted by GISMO NYC. <a href="https://luma.com/j4en9k5r">Event page →</a></li><li><a href="https://aiforgood.itu.int/">AI for Good webinars</a> (year round, free)</li></ul>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>💬 Community Corner</h2></div>
+    <div class="qom"><h3>Question of the Month</h3>
+      <p>FLAIR's rule is that the community keeps the data and the models serve it. What would it take for that rule to be the default for every AI project built with an Indigenous or refugee community's data?</p>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px;">### Join the community</p></div>
+    <ul class="join"><li>🌐 Website: <a href="https://ethical-tech-colab.github.io/website/">ethical-tech-colab.github.io/website</a></li><li>💼 LinkedIn: <a href="https://www.linkedin.com/company/ethical-tech-lab/">Ethical Tech CoLab</a></li></ul>
+    <p>📅 Events: <a href="https://luma.com/ethical-tech-colab">luma.com/ethical-tech-colab</a></p>
+    <ul class="join"><li>✉️ Email: <a href="mailto:ethical-tech-colab@nyu.edu">ethical-tech-colab@nyu.edu</a></li></ul>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="bar"></span><h2>Closing Thoughts</h2></div>
+    <p>Three of October's stories ended the same way: with a limit stated by the people who built the thing. FLAIR will not release what a community has not agreed to release. Global Fishing Watch tells buyers its flags are questions, not verdicts. The sitrep study shows that a report can look finished and still be wrong. The tools are getting better. The habit worth copying is saying what they cannot do.</p>
+  </section>
+
+  <footer class="footer">
+    <p>Views expressed here are those of the CoLab team and do not represent official positions of NYU or Microsoft.</p>
+    <p style="margin-top:8px;">Ethical Tech CoLab · NYU School of Professional Studies, Center for Global Affairs · New York</p>
+  </footer>
+
+</div>
+</body>
+</html>
