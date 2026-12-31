@@ -856,3 +856,34 @@ Open polish:
       interaction was not automated-tested — verify visually once in `npm run
       dev` (build, types, and static export are all clean).
 - [ ] Consider a first-open hint/affordance that the corners are draggable.
+
+## 12. Newsletter button + Luma events — added 2026-12-14
+
+- [ ] **Fix the "Join the newsletter" button.** Reported broken; not yet
+      investigated (check `src/components/NewsletterSignup.tsx` and the CTA
+      that links to `/newsletter`).
+- [ ] Luma events refresh by hand: run `npm run sync:luma`, commit
+      `src/content/luma-events.json`, redeploy. (Automating it needs a
+      `deploy.yml` step, and the gh token lacks `workflow` scope.)
+- [ ] **Request the website and demo from the hackathons.** Ask each hackathon
+      team for their project website and demo link, then add them to the
+      site (Live Demos / Media and Events). Not started; no teams contacted yet.
+- [ ] **Get commits `f34a8acd` and `4fdee9f5` live.** The direct push to `main`
+      was rejected (required check "Lint, typecheck, build, snapshot"); open a
+      PR or let the check run, then confirm the deploy.
+- [ ] **Check Media and Events visually** in `npm run dev` or on the live site:
+      the Upcoming/Past split, card layout on mobile, and the new tab label in
+      the top nav, the section tabs and the mobile sidebar.
+- [ ] **De-duplicate Luma and curated events.** "Summits & earlier events"
+      (hand-written, `media.pastEvents` in `site.ts`) and "Past events on Luma"
+      may list the same event twice. Merge or cross-link them.
+- [ ] **Luma cards lack location and description.** The public iCal feed has
+      only title, time, hosts and link. Add them by hand or find another source
+      if wanted.
+- [ ] **Automate the Luma refresh.** Add `npm run sync:luma` to `deploy.yml`, or
+      a scheduled workflow. Needs `gh auth refresh -s workflow` first.
+- [ ] **Update the "Media" label wherever it is still mentioned**: docs,
+      `content.md`, the `SiteHeader.tsx` comments, and any copy that says
+      "Media page".
+- [ ] **Add `/media` to the sitemap and metadata** if the site has one, now that
+      the page is titled "Media and Events".

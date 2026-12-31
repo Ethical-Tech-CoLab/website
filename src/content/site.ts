@@ -60,7 +60,7 @@ export const nav: NavItem[] = [
     children: [
       { label: "Live Demos", href: "/portfolio" },
       { label: "Publications", href: "/publications" },
-      { label: "Media", href: "/media" },
+      { label: "Media and Events", href: "/media" },
     ],
   },
   // Cohorts tab removed — its content now lives on the Home page.
@@ -1927,7 +1927,7 @@ export interface SummitDeck {
 
 /** Ethical Tech Summit — media, past events, and moments (Portfolio › Media). */
 export const media = {
-  eyebrow: "Media · Ethical Tech Summit",
+  eyebrow: "Media and Events · Ethical Tech Summit",
   heading: "The Summit, in the room.",
   intro:
     "Each semester the Ethical Tech CoLab convenes students, technologists, and policy practitioners for a Summit and Hackathon on the live boundary between emerging technology and global affairs.",
