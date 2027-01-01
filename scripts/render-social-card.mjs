@@ -91,8 +91,12 @@ function screenshot(url, outPath, userDataDir) {
     "--no-default-browser-check",
     "--hide-scrollbars",
     "--force-device-scale-factor=1",
+    // Holds the home page's carousel on its first slide, so every capture of
+    // /print/social-card shows the same one.
+    "--force-prefers-reduced-motion",
     "--window-size=1200,630",
-    "--virtual-time-budget=15000",
+    // Long enough for the home page's entrance fade to finish.
+    "--virtual-time-budget=30000",
     `--user-data-dir=${userDataDir}`,
     `--screenshot=${outPath}`,
     url,
