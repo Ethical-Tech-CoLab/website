@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { asset } from "@/lib/asset";
 import { siteCounts } from "@/lib/counts";
@@ -8,6 +9,35 @@ import { Reveal } from "@/components/motion/Reveal";
 
 /* Title and description come from the root layout's defaults — this is the
    page they were written for. */
+
+// The share image is set here and not in the root layout because every route
+// inherits the layout's metadata: a link to any other page would carry this
+// picture and name the home page as its address.
+//
+// Absolute URLs, as on the Annual Review page: the root metadataBase names a
+// domain that does not currently resolve (BACKLOG §8).
+const SITE_URL = "https://ethical-tech-colab.github.io/website";
+const socialImage = `${SITE_URL}/social-preview.jpg`;
+
+export const metadata: Metadata = {
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/`,
+    siteName: "NYU Ethical Tech CoLab",
+    images: [
+      {
+        url: socialImage,
+        width: 1200,
+        height: 630,
+        alt: "Two screenshots: the NYU Ethical Tech CoLab home page, and the 3D Agentic Evacuation Simulation moving people out of Lower Manhattan during a storm surge.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [socialImage],
+  },
+};
 
 /**
  * /portfolio spells its count out in its own heading ("Four questions."), so
